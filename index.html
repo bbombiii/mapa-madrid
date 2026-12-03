@@ -106,6 +106,35 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;b
 @media(min-width:960px){#mbar{left:16px}}
 .btn.wa{background:linear-gradient(135deg,#25a35a,#128c4a)}
 .pend{display:inline-block;margin-left:6px;font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(224,168,46,.2);color:#f3cc72}
+
+#btab{position:absolute;z-index:1002;right:64px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;gap:7px;align-items:center;padding:0 14px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(6,20,72,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--tx);font:inherit;font-weight:700;font-size:13.5px;box-shadow:var(--shadow);cursor:pointer}
+#btab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:620px){#btab{right:auto;left:10px;top:auto;bottom:calc(14px);height:44px}#info{left:auto;right:10px;bottom:74px}}
+#tbl{position:absolute;z-index:1100;display:none;flex-direction:column;background:rgba(4,15,56,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 12px 40px rgba(1,6,24,.55);overflow:hidden}
+#tbl.open{display:flex}
+@media(min-width:821px){#tbl{top:0;right:0;bottom:0;width:min(720px,64%);border-radius:0;border-width:0 0 0 1px}#tbl.full{width:100%}#tgrip{display:none}}
+@media(max-width:820px){#tbl{left:0;right:0;bottom:0;height:62%;border-radius:22px 22px 0 0;border-width:1px 0 0}#tbl.full{height:94%}#tbl.peek{height:70px}}
+#tgrip{width:44px;height:5px;border-radius:9px;background:rgba(170,210,255,.35);margin:8px auto 2px;flex:0 0 auto;cursor:pointer}
+#tbl .th{display:flex;align-items:center;gap:8px;padding:8px 12px 6px}#tbl .th b{font-size:17px;font-weight:800}#tcnt{flex:1;font-size:12.5px;color:var(--mut)}
+.ib{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--tx);font:inherit;font-size:15px;cursor:pointer;flex:0 0 auto}
+.tt{display:flex;gap:6px;padding:2px 12px 8px;align-items:center;flex-wrap:wrap}.tt input{flex:1 1 150px;margin:0;padding:9px 12px;border-radius:12px;min-width:0}
+.tb{padding:8px 11px;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--tx);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}.tb.on{background:rgba(78,133,219,.55);border-color:rgba(138,205,236,.6)}
+#tfp,#tcp{display:none;padding:4px 12px 10px;border-top:1px solid var(--line);max-height:42%;overflow:auto}#tfp.open,#tcp.open{display:block}
+#tfp .g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:7px 0}#tfp .g>span.l{font-size:11.5px;font-weight:700;color:var(--mut);width:84px;flex:0 0 auto}
+#tfp select,#tfp input[type=date]{margin:0;padding:7px 9px;border-radius:10px;font-size:13px;width:auto;flex:1 1 130px;min-width:0}
+#tfp .chip,#tcp .chip{padding:5px 11px;font-size:12px}
+#tsel{display:none;align-items:center;gap:8px;padding:7px 12px;background:rgba(78,133,219,.2);border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap}#tsel.on{display:flex}#tsel select{margin:0;padding:6px 8px;width:auto;border-radius:10px;font-size:13px}
+#twrap{flex:1;overflow:auto;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+#tt2{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+#tt2 th{position:sticky;top:0;z-index:2;background:#07185a;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--mut);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+#tt2 th.srt{color:var(--ac)}#tt2 th .ar{margin-left:4px;font-size:10px}
+#tt2 td{padding:9px 10px;border-bottom:1px solid rgba(170,210,255,.08);white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
+#tt2 tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}#tt2 tbody tr:hover td{background:rgba(78,133,219,.16)}#tt2 tbody tr.sel td{background:rgba(78,133,219,.32)}
+#tt2 td:first-child,#tt2 th:first-child{width:38px;padding-left:12px;position:sticky;left:0;z-index:1;background:#061552}#tt2 th:first-child{z-index:3}
+#tt2 td.nm{font-weight:700;min-width:150px}#tt2 td a{color:var(--ac);text-decoration:none}
+#tt2 input[type=checkbox]{width:17px;height:17px;margin:0}
+.tf{display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}.tf span{flex:1;text-align:center}
+.tempty{padding:30px;text-align:center;color:var(--mut)}
 </style></head><body>
 <div id="login"><div class="box" id="pick"><div class="brand"><div class="mark"><svg width="32" height="32" style="fill:none;stroke:#8acdec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h1>Mapa Madrid</h1><div class="mut" id="ptitle">¿Quién eres?</div></div>
 <div id="pgrid"></div><div id="perr"></div></div>
@@ -123,6 +152,22 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;b
 <section class="view" id="v-map">
 <div id="map"></div>
 <div id="mbar"><div class="sr"><input id="f-q" placeholder="Buscar negocio" autocomplete="off"><button id="bf" title="Filtros">⚙</button></div><div class="chips"><label class="chip"><input type="checkbox" id="f-web"><span>Sin web</span></label><label class="chip"><input type="checkbox" id="f-tel"><span>Con teléfono</span></label></div></div>
+<button id="btab" title="Tabla de negocios"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span>Tabla</span></button>
+<div id="tbl"><div id="tgrip"></div>
+<div class="th"><b>Negocios</b><span id="tcnt"></span><button class="ib" id="tfull" title="Ampliar">⤢</button><button class="ib" id="tclose" title="Cerrar">✕</button></div>
+<div class="tt"><input id="tq" placeholder="Buscar nombre o calle" autocomplete="off"><button class="tb" id="tfb">Filtros</button><button class="tb" id="tcb">Columnas</button><button class="tb" id="tbd" title="Solo lo que se ve en el mapa">En mapa</button><button class="tb" id="texp">CSV</button></div>
+<div id="tfp">
+<div class="g"><span class="l">Categoría</span><span id="tf-cat" class="g" style="margin:0"></span></div>
+<div class="g"><span class="l">Estado</span><span id="tf-st" class="g" style="margin:0"></span></div>
+<div class="g"><span class="l">Web</span><select id="tf-web"><option value="">Todas</option><option value="con">Con web</option><option value="sin">Sin web</option></select><span class="l" style="width:auto">Teléfono</span><select id="tf-tel"><option value="">Todos</option><option value="con">Con teléfono</option><option value="sin">Sin teléfono</option></select><span class="l" style="width:auto">Email</span><select id="tf-mail"><option value="">Todos</option><option value="con">Con email</option><option value="sin">Sin email</option></select></div>
+<div class="g"><span class="l">Zona</span><select id="tf-mu"><option value="">Todos los municipios</option></select><span class="l" style="width:auto">Vendedor</span><select id="tf-ven"><option value="">Cualquiera</option></select></div>
+<div class="g"><span class="l">Visita</span><input type="date" id="tf-from"><input type="date" id="tf-to"><button class="tb" id="tclr">Limpiar todo</button></div>
+</div>
+<div id="tcp"></div>
+<div id="tsel"><b id="tsn"></b><select id="tbs"><option value="">Cambiar estado a...</option><option>pendiente</option><option>visitado</option><option>seguimiento</option><option>cliente</option><option>descartado</option></select><button class="tb" id="tba">Aplicar</button><button class="tb" id="tbm">Ver en mapa</button><button class="tb" id="tbx">Quitar selección</button></div>
+<div id="twrap"><table id="tt2"><thead></thead><tbody></tbody></table></div>
+<div class="tf"><button class="tb" id="tprev">‹</button><span id="tpg"></span><button class="tb" id="tnext">›</button><select id="tps" style="margin:0;padding:6px 8px;width:auto;border-radius:10px;font-size:12.5px"><option>25</option><option selected>50</option><option>100</option></select></div>
+</div>
 <div id="filters">
 <div class="row"><select id="f-cat"><option value="">Todas las categorías</option><option value="hosteleria">Hostelería</option><option value="salud">Salud</option><option value="belleza">Belleza</option><option value="auto">Autoescuelas</option><option value="tienda">Tiendas</option><option value="oficina">Oficinas y servicios</option><option value="deporte">Deporte</option></select>
 <select id="f-st"><option value="">Todos los estados</option><option>pendiente</option><option>visitado</option><option>seguimiento</option><option>cliente</option><option>descartado</option></select></div>
@@ -303,6 +348,118 @@ const BCOLS="id,name,category,lat,lon,status,phone,website,email,municipality,st
 function groupPred(g){const s=GRP[g];const parts=s.match(/category\.(in\.\([^)]*\)|eq\.[^,]*|like\.[^,]*)/g)||[];const t=parts.map(p=>{if(p.startsWith("category.in."))return c=>p.slice(13,-1).split(",").includes(c);if(p.startsWith("category.eq."))return c=>c===p.slice(12);const pre=p.slice(14,-1);return c=>c.startsWith(pre)});return c=>t.some(f=>f(c||""))}
 async function offlineRows(b){const all=await idb.all("biz");const g=$("#f-cat").value,st=$("#f-st").value,mu=$("#f-mu").value,wb=$("#f-web").checked,tl=$("#f-tel").checked,q=$("#f-q").value.trim().toLowerCase();const gp=g?groupPred(g):null;
  return all.filter(d=>d.lat>=b.getSouth()&&d.lat<=b.getNorth()&&d.lon>=b.getWest()&&d.lon<=b.getEast()&&(!gp||gp(d.category))&&(!st||d.status===st)&&(!mu||d.municipality===mu)&&(!wb||!d.website)&&(!tl||d.phone)&&(!q||(d.name||"").toLowerCase().includes(q)))}
+
+/* ===== Tabla de negocios ===== */
+const T={q:"",cats:new Set(),sts:new Set(),web:"",tel:"",mail:"",mu:"",ven:"",from:"",to:"",bounds:false,sort:"score",dir:"desc",page:0,ps:50,sel:new Set(),rows:[],count:0,focus:null};
+const COLS=[["name","Nombre","name"],["category","Categoría","category"],["municipality","Municipio","municipality"],["address","Dirección","street"],["status","Estado","status"],["phone","Teléfono","phone"],["website","Web","website"],["email","Email","email"],["last_visit_at","Última visita","last_visit_at"],["score","Oportunidad","score"]];
+let tcols=(()=>{try{return JSON.parse(localStorage.getItem("mapa_cols")||"null")}catch(e){return null}})()||["name","category","municipality","status","phone","website","last_visit_at"];
+const CATL={hosteleria:"Hostelería",salud:"Salud",belleza:"Belleza",auto:"Autoescuelas",tienda:"Tiendas",oficina:"Oficinas",deporte:"Deporte"};
+const STL=["pendiente","visitado","seguimiento","cliente","descartado"];
+function tChips(el,items,set,after){el.innerHTML=items.map(([k,l])=>'<label class="chip"><input type="checkbox" data-k="'+k+'"'+(set.has(k)?" checked":"")+'><span>'+l+'</span></label>').join("");el.querySelectorAll("input").forEach(i=>i.onchange=()=>{i.checked?set.add(i.dataset.k):set.delete(i.dataset.k);after()})}
+let tT=null;const tReload=(reset=true)=>{clearTimeout(tT);tT=setTimeout(()=>tLoad(reset),reset?250:0)};
+function tInit(){
+ tChips($("#tf-cat"),Object.entries(CATL),T.cats,()=>tReload());
+ tChips($("#tf-st"),STL.map(x=>[x,x]),T.sts,()=>tReload());
+ MUNIS.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("#tf-mu").appendChild(o)});
+ Object.values(profiles).forEach(p=>{if(!p.full_name)return;const o=document.createElement("option");o.value=p.id;o.textContent=p.full_name;$("#tf-ven").appendChild(o)});
+ [["tf-web","web"],["tf-tel","tel"],["tf-mail","mail"],["tf-mu","mu"],["tf-ven","ven"],["tf-from","from"],["tf-to","to"]].forEach(([id,k])=>$("#"+id).onchange=()=>{T[k]=$("#"+id).value;tReload()});
+ $("#tq").oninput=()=>{T.q=$("#tq").value;tReload()};
+ $("#tfb").onclick=()=>{$("#tfp").classList.toggle("open");$("#tfb").classList.toggle("on");$("#tcp").classList.remove("open")};
+ $("#tcb").onclick=()=>{$("#tcp").classList.toggle("open");$("#tcb").classList.toggle("on");$("#tfp").classList.remove("open")};
+ $("#tbd").onclick=()=>{T.bounds=!T.bounds;$("#tbd").classList.toggle("on",T.bounds);tLoad(true)};
+ $("#tclr").onclick=()=>{T.q="";T.cats.clear();T.sts.clear();T.web=T.tel=T.mail=T.mu=T.ven=T.from=T.to="";T.bounds=false;$("#tq").value="";["tf-web","tf-tel","tf-mail","tf-mu","tf-ven","tf-from","tf-to"].forEach(i=>$("#"+i).value="");$("#tbd").classList.remove("on");tChips($("#tf-cat"),Object.entries(CATL),T.cats,()=>tReload());tChips($("#tf-st"),STL.map(x=>[x,x]),T.sts,()=>tReload());tLoad(true)};
+ $("#tprev").onclick=()=>{if(T.page>0){T.page--;tLoad(false)}};
+ $("#tnext").onclick=()=>{if((T.page+1)*T.ps<T.count){T.page++;tLoad(false)}};
+ $("#tps").onchange=()=>{T.ps=+$("#tps").value;T.page=0;tLoad(true)};
+ $("#tclose").onclick=()=>tOpen(false);
+ $("#tfull").onclick=()=>{$("#tbl").classList.remove("peek");$("#tbl").classList.toggle("full")};
+ $("#tgrip").onclick=()=>{const t=$("#tbl");t.classList.remove("peek");t.classList.toggle("full")};
+ $("#btab").onclick=()=>{const t=$("#tbl");if(t.classList.contains("open")&&!t.classList.contains("peek"))tOpen(false);else tOpen(true)};
+ $("#texp").onclick=tExport;
+ $("#tbx").onclick=()=>{T.sel.clear();tRender()};
+ $("#tbm").onclick=tShowSel;
+ $("#tba").onclick=tBulk;
+ map.on("moveend",()=>{if(T.bounds&&$("#tbl").classList.contains("open"))tReload()});
+ tColsUI();
+}
+function tColsUI(){$("#tcp").innerHTML='<div class="mut" style="margin:6px 0">Columnas visibles</div><div class="g" style="display:flex;flex-wrap:wrap;gap:6px">'+COLS.map(([k,l])=>'<label class="chip"><input type="checkbox" data-k="'+k+'"'+(tcols.includes(k)?" checked":"")+(k==="name"?" disabled":"")+'><span>'+l+'</span></label>').join("")+'</div>';
+ $("#tcp").querySelectorAll("input").forEach(i=>i.onchange=()=>{tcols=COLS.map(c=>c[0]).filter(k=>k==="name"||$("#tcp input[data-k="+k+"]").checked);localStorage.setItem("mapa_cols",JSON.stringify(tcols));tRender()})}
+let tInited=false;
+function tOpen(o){const t=$("#tbl");if(!o){t.classList.remove("open","peek","full");return}if(!tInited){tInit();tInited=true}t.classList.add("open");t.classList.remove("peek");tLoad(true)}
+function tQuery(sel,count){
+ let q=sb.from("businesses").select(sel+(T.ven?",visits!inner(user_id)":""),count?{count:"exact"}:undefined);
+ if(T.cats.size)q=q.or([...T.cats].map(g=>GRP[g]).join(","));
+ if(T.sts.size)q=q.in("status",[...T.sts]);
+ if(T.mu)q=q.eq("municipality",T.mu);
+ if(T.web)q=T.web==="sin"?q.is("website",null):q.not("website","is",null);
+ if(T.tel)q=T.tel==="sin"?q.is("phone",null):q.not("phone","is",null);
+ if(T.mail)q=T.mail==="sin"?q.is("email",null):q.not("email","is",null);
+ if(T.ven)q=q.eq("visits.user_id",T.ven);
+ if(T.from)q=q.gte("last_visit_at",T.from+"T00:00:00");
+ if(T.to)q=q.lte("last_visit_at",T.to+"T23:59:59");
+ const t=T.q.trim().replace(/[%,()*]/g," ").trim();if(t)q=q.or("name.ilike.%"+t+"%,street.ilike.%"+t+"%");
+ if(T.bounds&&map){const b=map.getBounds();q=q.gte("lat",b.getSouth()).lte("lat",b.getNorth()).gte("lon",b.getWest()).lte("lon",b.getEast())}
+ return q;
+}
+function tOrder(q){const asc=T.dir==="asc";
+ if(T.sort==="score"){q=q.order("website",{ascending:asc,nullsFirst:!asc?false:true}).order("phone",{ascending:!asc,nullsFirst:asc})}
+ else q=q.order(T.sort,{ascending:asc,nullsFirst:false});
+ return q.order("id")}
+async function tLoad(reset){
+ if(reset)T.page=0;
+ if(!online()){$("#tcnt").textContent="Sin conexión";$("#twrap").querySelector("tbody").innerHTML='<tr><td colspan="9"><div class="tempty">La tabla necesita conexión. El mapa y tus fichas guardadas funcionan sin red.</div></td></tr>';return}
+ const my=++reqId;$("#tcnt").textContent="Cargando…";
+ let q=tQuery("id,name,category,municipality,street,housenumber,status,phone,website,email,last_visit_at,lat,lon",true);
+ q=tOrder(q).range(T.page*T.ps,T.page*T.ps+T.ps-1);
+ const {data,count,error}=await q;
+ if(error){$("#tcnt").textContent="Error: "+error.message;return}
+ T.rows=data||[];if(count!=null)T.count=count;tRender();
+}
+function tCell(k,b){
+ switch(k){
+  case "name":return '<td class="nm">'+esc(b.name)+'</td>';
+  case "category":return '<td>'+esc(catName(b.category))+'</td>';
+  case "municipality":return '<td>'+esc(b.municipality||"")+'</td>';
+  case "address":return '<td>'+esc([b.street,b.housenumber].filter(Boolean).join(" "))+'</td>';
+  case "status":return '<td><span class="pill s-'+b.status+'">'+b.status+'</span></td>';
+  case "phone":return '<td>'+(b.phone?'<a href="tel:'+esc(String(b.phone).replace(/[^0-9+]/g,""))+'">'+esc(b.phone)+'</a>':'<span class="mut">—</span>')+'</td>';
+  case "website":return '<td>'+(b.website?'<a href="'+esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)+'" target="_blank" rel="noopener">Sí</a>':'<span class="mut">No</span>')+'</td>';
+  case "email":return '<td>'+(b.email?esc(b.email):'<span class="mut">—</span>')+'</td>';
+  case "last_visit_at":return '<td>'+(b.last_visit_at?new Date(b.last_visit_at).toLocaleDateString("es-ES"):'<span class="mut">—</span>')+'</td>';
+  case "score":return '<td><span class="score">'+score(b)+'</span></td>';
+ }return "<td></td>"}
+function tRender(){
+ const cols=COLS.filter(c=>tcols.includes(c[0]));
+ $("#tt2 thead").innerHTML='<tr><th><input type="checkbox" id="tall"'+(T.rows.length&&T.rows.every(r=>T.sel.has(r.id))?" checked":"")+'></th>'+cols.map(([k,l,db])=>'<th data-s="'+db+'" class="'+(T.sort===db?"srt":"")+'">'+l+(T.sort===db?'<span class="ar">'+(T.dir==="asc"?"▲":"▼")+'</span>':"")+'</th>').join("")+'</tr>';
+ $("#tt2 tbody").innerHTML=T.rows.length?T.rows.map(b=>'<tr data-id="'+b.id+'"'+(T.focus===b.id?' class="sel"':"")+'><td><input type="checkbox" class="rs"'+(T.sel.has(b.id)?" checked":"")+'></td>'+cols.map(c=>tCell(c[0],b)).join("")+'</tr>').join(""):'<tr><td colspan="'+(cols.length+1)+'"><div class="tempty">Ningún negocio con estos filtros.</div></td></tr>';
+ $("#tt2 thead").querySelectorAll("th[data-s]").forEach(th=>th.onclick=()=>{const s=th.dataset.s;if(T.sort===s)T.dir=T.dir==="asc"?"desc":"asc";else{T.sort=s;T.dir=s==="score"?"desc":"asc"}tLoad(true)});
+ $("#tall").onchange=e=>{T.rows.forEach(r=>e.target.checked?T.sel.add(r.id):T.sel.delete(r.id));tRender()};
+ $("#tt2 tbody").querySelectorAll("tr[data-id]").forEach(tr=>{const id=+tr.dataset.id;tr.querySelector(".rs").onchange=e=>{e.target.checked?T.sel.add(id):T.sel.delete(id);tSelUI()};tr.onclick=e=>{if(e.target.closest("a,input"))return;tPick(id)}});
+ const pages=Math.max(1,Math.ceil(T.count/T.ps));$("#tpg").textContent="Pág. "+(T.page+1)+" de "+pages.toLocaleString("es-ES");
+ $("#tcnt").textContent=T.count.toLocaleString("es-ES")+" negocios"+(T.sel.size?" · "+T.sel.size+" marcados":"");
+ $("#tprev").disabled=T.page===0;$("#tnext").disabled=(T.page+1)*T.ps>=T.count;tSelUI();tMarks();
+}
+function tSelUI(){$("#tsel").classList.toggle("on",T.sel.size>0);$("#tsn").textContent=T.sel.size+" marcados";$("#tcnt").textContent=T.count.toLocaleString("es-ES")+" negocios"+(T.sel.size?" · "+T.sel.size+" marcados":"")}
+let hl=null;
+function tMarks(){if(!map)return;if(!hl)hl=L.layerGroup().addTo(map);hl.clearLayers();
+ T.rows.forEach(b=>{const on=T.sel.has(b.id)||T.focus===b.id;L.circleMarker([b.lat,b.lon],{radius:on?13:10,color:on?"#ffffff":"#8acdec",weight:on?3:2,fillColor:COL[b.status]||"#888",fillOpacity:.95,interactive:false}).addTo(hl)})}
+function tPick(id){const b=T.rows.find(r=>r.id===id);if(!b)return;T.focus=id;
+ document.querySelectorAll("#tt2 tbody tr").forEach(tr=>tr.classList.toggle("sel",+tr.dataset.id===id));tMarks();
+ map.flyTo([b.lat,b.lon],Math.max(map.getZoom(),17),{duration:.6});
+ if(window.matchMedia("(max-width:820px)").matches)$("#tbl").classList.add("peek");
+ openBiz(id)}
+function tShowSel(){const pts=T.rows.filter(r=>T.sel.has(r.id)).map(r=>[r.lat,r.lon]);if(!pts.length){alert("Marca negocios de esta página para verlos en el mapa.");return}
+ if(window.matchMedia("(max-width:820px)").matches)$("#tbl").classList.add("peek");map.fitBounds(L.latLngBounds(pts).pad(.3),{maxZoom:17})}
+async function tBulk(){const st=$("#tbs").value;if(!st||!T.sel.size)return;if(!confirm("Cambiar "+T.sel.size+" negocios a «"+st+"»?"))return;
+ const ids=[...T.sel];const {error}=await sb.from("businesses").update({status:st}).in("id",ids);
+ if(error){alert("No se pudo: "+error.message);return}T.sel.clear();$("#tbs").value="";tLoad(false);load()}
+async function tExport(){if(!online())return;$("#texp").textContent="…";
+ let q=tOrder(tQuery("name,category,municipality,street,housenumber,postcode,status,phone,website,email,last_visit_at",false)).range(0,4999);
+ const {data,error}=await q;$("#texp").textContent="CSV";if(error){alert(error.message);return}
+ const h=["Nombre","Categoría","Municipio","Calle","Número","CP","Estado","Teléfono","Web","Email","Última visita"];
+ const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv="\ufeff"+h.join(";")+"\n"+data.map(b=>[b.name,catName(b.category),b.municipality,b.street,b.housenumber,b.postcode,b.status,b.phone,b.website,b.email,b.last_visit_at||""].map(c).join(";")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="negocios.csv";a.click()}
 function drawMarkers(data,z){layer.clearLayers();data.forEach(d=>{const m=L.circleMarker([d.lat,d.lon],{renderer:canvas,radius:z>=17?9:7,color:"#ffffff",weight:1.5,fillColor:COL[d.status]||"#888",fillOpacity:1});m.on("click",()=>openBiz(d.id));m.addTo(layer)})}
 async function load(){
  if(!map)return;const z=map.getZoom();const my=++reqId;
