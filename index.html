@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa Madrid</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--line:#243049;--tx:#e8edf7;--mut:#8b98b4;--ac:#4f8cff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+input,select,textarea{width:100%;background:#0e1626;border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0 10px}
+label{font-size:12px;color:var(--mut)}
+.btn{background:var(--ac);border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+.btn.sec{background:#1c2740}.btn.red{background:#c0392b}.btn.sm{padding:6px 10px;font-size:13px}
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
+#login .box{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+#login h1{margin:0 0 4px;font-size:22px}#err{color:#ff7a7a;font-size:13px;min-height:18px}
+#app{display:none;height:100%;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+header b{flex:1}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;padding:12px 4px;background:none;border:0;color:var(--mut);font-size:13px}
+nav button.on{color:var(--ac);font-weight:700}
+main{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow:auto;padding:12px;display:none}
+.view.on{display:block}#v-map{padding:0}
+#map{position:absolute;inset:0}
+#filters{position:absolute;z-index:500;top:8px;left:8px;right:8px;background:rgba(19,28,46,.96);border:1px solid var(--line);border-radius:12px;padding:8px;display:none}
+#filters.open{display:block}#filters select,#filters input{margin:3px 0}
+.row{display:flex;gap:6px;align-items:center}.row>*{flex:1}
+.fab{position:absolute;z-index:450;right:10px;bottom:12px;display:flex;flex-direction:column;gap:8px}
+.fab button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);border:1px solid var(--line);font-size:18px}
+#info{position:absolute;z-index:450;left:10px;bottom:12px;background:rgba(19,28,46,.92);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;color:var(--mut)}
+#sheet{position:absolute;z-index:600;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding:14px;display:none}
+#sheet.open{display:block}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.s-pendiente{background:#3a4458}.s-visitado{background:#7a5b1d}.s-seguimiento{background:#1f5fbf}.s-cliente{background:#1e8a4c}.s-descartado{background:#7a2b2b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.mut{color:var(--mut);font-size:13px}h3{margin:6px 0}a{color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:8px;font-size:12px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}.modal .in{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+</style></head><body>
+<div id="login"><form class="box" id="lf"><h1>Mapa Madrid</h1><div class="mut" style="margin-bottom:14px">Entra con tu correo y contraseña.</div>
+<label>Correo</label><input id="em" type="email" autocomplete="username" required>
+<label>Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+<div id="err"></div><button class="btn" style="width:100%">Entrar</button></form></div>
+<div id="app">
+<header><b id="hi">Mapa Madrid</b><button class="btn sec sm" id="bpw">Contraseña</button><button class="btn sec sm" id="bout">Salir</button></header>
+<main>
+<section class="view on" id="v-map"><div id="map"></div>
+<div id="filters">
+<div class="row"><select id="f-cat"><option value="">Todas las categorías</option><option value="hosteleria">Hostelería</option><option value="salud">Salud</option><option value="belleza">Belleza</option><option value="auto">Autoescuelas</option><option value="tienda">Tiendas</option><option value="oficina">Oficinas y servicios</option><option value="deporte">Deporte</option></select>
+<select id="f-st"><option value="">Todos los estados</option><option>pendiente</option><option>visitado</option><option>seguimiento</option><option>cliente</option><option>descartado</option></select></div>
+<div class="row"><select id="f-mu"><option value="">Todos los municipios</option></select><input id="f-q" placeholder="Buscar nombre"></div>
+<div class="row"><label><input type="checkbox" id="f-web" style="width:auto"> Sin web</label><label><input type="checkbox" id="f-tel" style="width:auto"> Con teléfono</label><label><input type="checkbox" id="f-mine" style="width:auto"> Solo mi zona</label></div>
+<div class="legend"><span><i style="background:#8791a5"></i>pendiente</span><span><i style="background:#e0a82e"></i>visitado</span><span><i style="background:#3b82f6"></i>seguimiento</span><span><i style="background:#22c55e"></i>cliente</span><span><i style="background:#ef4444"></i>descartado</span></div>
+</div>
+<div id="info">Acerca el mapa</div>
+<div class="fab"><button id="bf" title="Filtros">⚙</button><button id="bloc" title="Mi ubicación">◎</button><button id="badd" title="Añadir negocio">＋</button></div>
+<div id="sheet"></div></section>
+<section class="view" id="v-mine"></section>
+<section class="view" id="v-admin"></section>
+</main>
+<nav><button data-v="map" class="on">Mapa</button><button data-v="mine">Mis visitas</button><button data-v="admin" id="nadmin" style="display:none">Panel</button></nav>
+</div>
+<div class="modal" id="modal"><div class="in" id="min"></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL="https://mrmltfjwudwbfjxppuxn.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ybWx0Zmp3dWR3YmZqeHBwdXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTc5MzYsImV4cCI6MjExMTg5MzkzNn0.f3yS3ZQignmSYegIGVG4f1O8cXBDv2u8KvDe5mnnC20";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const MUNIS=["Ajalvir", "Alameda del Valle", "Alcalá de Henares", "Alcobendas", "Alcorcón", "Aldea del Fresno", "Algete", "Alpedrete", "Ambite", "Anchuelo", "Aranjuez", "Arganda del Rey", "Arroyomolinos", "Azuqueca de Henares", "Batres", "Becerril de la Sierra", "Belmonte de Tajo", "Berzosa del Lozoya", "Boadilla del Monte", "Brea de Tajo", "Brunete", "Buitrago del Lozoya", "Bustarviejo", "Cabanillas de la Sierra", "Cadalso de los Vidrios", "Camarma de Esteruelas", "Campo Real", "Carabaña", "Casarrubuelos", "Cenicientos", "Cercedilla", "Cervera de Buitrago", "Chapinería", "Chinchón", "Ciempozuelos", "Cobeña", "Collado Mediano", "Collado Villalba", "Colmenar Viejo", "Colmenar de Oreja", "Colmenar del Arroyo", "Colmenarejo", "Corpa", "Coslada", "Cubas de la Sagra", "Daganzo de Arriba", "El Atazar", "El Berrueco", "El Boalo-Cerceda-Mataelpino", "El Escorial", "El Molar", "El Vellón", "El Álamo", "Fresnedillas de la Oliva", "Fresno de Torote", "Fuenlabrada", "Fuente el Saz de Jarama", "Fuentidueña de Tajo", "Galapagar", "Garganta de los Montes", "Gargantilla del Lozoya y Pinilla de Buitrago", "Gascones", "Getafe", "Griñón", "Guadalix de la Sierra", "Guadarrama", "Horcajo de la Sierra-Aoslos", "Horcajuelo de la Sierra", "Hoyo de Manzanares", "Humanes de Madrid", "Illescas", "La Acebeda", "La Cabrera", "La Hiruela", "La Serna del Monte", "Las Herreras", "Las Rozas de Madrid", "Leganés", "Loeches", "Los Baldíos", "Los Molinos", "Los Santos de la Humosa", "Lozoya", "Lozoyuela-Navas-Sieteiglesias", "Madarcos", "Madrid", "Majadahonda", "Manzanares el Real", "Meco", "Mejorada del Campo", "Miraflores de la Sierra", "Montejo de la Sierra", "Moraleja de Enmedio", "Moralzarzal", "Morata de Tajuña", "Móstoles", "Navacerrada", "Navahondilla", "Navalafuente", "Navalagamella", "Navalcarnero", "Navarredonda y San Mamés", "Navas del Rey", "Nuevo Baztán", "Orusco de Tajuña", "Paracuellos de Jarama", "Parla", "Patones", "Pedrezuela", "Pelayos de la Presa", "Perales de Tajuña", "Pezuela de las Torres", "Pinilla del Valle", "Pinto", "Piñuécar-Gandullas", "Pozuelo de Alarcón", "Pozuelo del Rey", "Prádena del Rincón", "Puebla de la Sierra", "Puentes Viejas", "Quijorna", "Rascafría", "Real Sitio de San Ildefonso", "Redueña", "Ribatejada", "Rivas-Vaciamadrid", "Robledillo de la Jara", "Robledo de Chavela", "Rozas de Puerto Real", "San Agustín del Guadalix", "San Fernando de Henares", "San Lorenzo de El Escorial", "San Martín de Valdeiglesias", "San Martín de la Vega", "San Sebastián de los Reyes", "Santorcaz", "Serranillos del Valle", "Seseña", "Sevilla la Nueva", "Somosierra", "Soto del Real", "Talamanca de Jarama", "Tielmes", "Titulcia", "Torrejón de Ardoz", "Torrejón de Velasco", "Torrejón de la Calzada", "Torrejón del Rey", "Torrelaguna", "Torrelodones", "Torres de la Alameda", "Tres Cantos", "Valdaracete", "Valdeavero", "Valdelaguna", "Valdemanco", "Valdemaqueda", "Valdemorillo", "Valdemoro", "Valdeolmos-Alalpardo", "Valdepiélagos", "Valdetorres de Jarama", "Valdilecha", "Velilla de San Antonio", "Venturada", "Villa del Prado", "Villaconejos", "Villalbilla", "Villamanrique de Tajo", "Villamanta", "Villamantilla", "Villanueva de Perales", "Villanueva de la Cañada", "Villanueva del Pardillo", "Villar del Olmo", "Villarejo de Salvanés", "Villaviciosa de Odón", "Villavieja del Lozoya", "Zarzalejo"];
+const COL={pendiente:"#8791a5",visitado:"#e0a82e",seguimiento:"#3b82f6",cliente:"#22c55e",descartado:"#ef4444"};
+const OUT={no_estaba:"No estaba",interesado:"Interesado",volver:"Volver otro día",rechaza:"Rechaza",vendido:"Vendido"};
+const GRP={hosteleria:"category.in.(amenity:restaurant,amenity:cafe,amenity:bar,amenity:pub,amenity:fast_food,shop:bakery,shop:pastry,shop:confectionery)",
+salud:"category.in.(amenity:pharmacy,amenity:dentist,amenity:clinic,amenity:doctors,amenity:veterinary,shop:chemist,shop:optician,shop:hearing_aids,shop:medical_supply)",
+belleza:"category.in.(amenity:hairdresser,amenity:beauty,shop:hairdresser,shop:beauty,shop:cosmetics,shop:massage,shop:tattoo)",
+auto:"category.eq.amenity:driving_school",tienda:"category.like.shop:*",oficina:"category.like.office:*,category.like.craft:*,category.eq.amenity:bank",deporte:"category.like.leisure:*"};
+const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let me=null,profiles={},map,layer,canvas,cur=null,loadT=null,reqId=0;
+MUNIS.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("#f-mu").appendChild(o)});
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error)$("#err").textContent="Correo o contraseña incorrectos.";else boot()};
+$("#bout").onclick=async()=>{await sb.auth.signOut();location.reload()};
+$("#bpw").onclick=()=>{modal(`<h3>Cambiar contraseña</h3><label>Nueva contraseña (mín. 8)</label><input id="np" type="password" autocomplete="new-password"><div id="pe" class="mut"></div><div class="row"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="npok">Guardar</button></div>`);$("#npok").onclick=async()=>{const v=$("#np").value;if(v.length<8){$("#pe").textContent="Mínimo 8 caracteres";return}const {error}=await sb.auth.updateUser({password:v});$("#pe").textContent=error?error.message:"Contraseña cambiada";if(!error)setTimeout(closeModal,900)}};
+function modal(h){$("#min").innerHTML=h;$("#modal").classList.add("open")}function closeModal(){$("#modal").classList.remove("open")}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));if(b.dataset.v==="map")setTimeout(()=>map.invalidateSize(),50);if(b.dataset.v==="mine")loadMine();if(b.dataset.v==="admin")loadAdmin()});
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();if(!session){$("#login").style.display="flex";return}
+ const {data:ps,error}=await sb.from("profiles").select("*");
+ if(error||!ps||!ps.length){await sb.auth.signOut();$("#login").style.display="flex";$("#err").textContent="Tu usuario no tiene acceso. Habla con Samuel.";return}
+ ps.forEach(p=>profiles[p.id]=p);me=profiles[session.user.id];
+ $("#login").style.display="none";$("#app").style.display="flex";$("#hi").textContent="Hola, "+(me.full_name||me.email);
+ if(me.role==="admin")$("#nadmin").style.display="";
+ initMap();
+}
+function initMap(){
+ if(map)return;
+ map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([40.4168,-3.7038],13);
+ L.control.zoom({position:"topright"}).addTo(map);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+ canvas=L.canvas({padding:.5});layer=L.layerGroup().addTo(map);
+ map.on("moveend",()=>{clearTimeout(loadT);loadT=setTimeout(load,350)});
+ $("#bf").onclick=()=>$("#filters").classList.toggle("open");
+ ["f-cat","f-st","f-mu","f-web","f-tel","f-mine"].forEach(i=>$("#"+i).onchange=()=>{if(i==="f-mu"&&$("#f-mu").value)goMuni($("#f-mu").value);else load()});
+ $("#f-q").oninput=()=>{clearTimeout(loadT);loadT=setTimeout(load,500)};
+ $("#bloc").onclick=()=>map.locate({setView:true,maxZoom:17});
+ $("#badd").onclick=addBiz;
+ if(me.zones&&me.zones.length){$("#f-mine").checked=true}
+ load();
+}
+async function goMuni(m){const {data}=await sb.from("businesses").select("lat,lon").eq("municipality",m).limit(400);if(data&&data.length){const b=L.latLngBounds(data.map(d=>[d.lat,d.lon]));map.fitBounds(b,{maxZoom:15})}else load()}
+function applyFilters(q){
+ const f=id=>$("#"+id);
+ if(f("f-cat").value)q=q.or(GRP[f("f-cat").value]);
+ if(f("f-st").value)q=q.eq("status",f("f-st").value);
+ if(f("f-mu").value)q=q.eq("municipality",f("f-mu").value);
+ if(f("f-mine").checked&&me.zones&&me.zones.length)q=q.in("municipality",me.zones);
+ if(f("f-web").checked)q=q.is("website",null);
+ if(f("f-tel").checked)q=q.not("phone","is",null);
+ const t=f("f-q").value.trim().replace(/[%,()]/g," ");if(t)q=q.ilike("name","%"+t+"%");
+ return q;
+}
+async function load(){
+ const z=map.getZoom();const my=++reqId;
+ if(z<14){layer.clearLayers();$("#info").textContent="Acerca el mapa para ver negocios";return}
+ const b=map.getBounds();
+ let q=sb.from("businesses").select("id,name,category,lat,lon,status,phone,website",{count:"exact"}).gte("lat",b.getSouth()).lte("lat",b.getNorth()).gte("lon",b.getWest()).lte("lon",b.getEast());
+ q=applyFilters(q).limit(2500);
+ const {data,count,error}=await q;if(my!==reqId)return;
+ if(error){$("#info").textContent="Error: "+error.message;return}
+ layer.clearLayers();
+ data.forEach(d=>{const m=L.circleMarker([d.lat,d.lon],{renderer:canvas,radius:z>=17?9:7,color:"#0b1220",weight:1,fillColor:COL[d.status]||"#888",fillOpacity:.95});m.on("click",()=>openBiz(d.id));m.addTo(layer)});
+ $("#info").textContent=(count>data.length?`${data.length} de ${count}, acerca más`:`${data.length} negocios`);
+}
+async function openBiz(id){
+ const [{data:b},{data:vs}]=await Promise.all([sb.from("businesses").select("*").eq("id",id).single(),sb.from("visits").select("*").eq("business_id",id).order("visited_at",{ascending:false})]);
+ cur=b;const sh=$("#sheet");
+ const addr=[b.street,b.housenumber].filter(Boolean).join(" ")+(b.postcode?", "+b.postcode:"");
+ sh.innerHTML=`<div class="row" style="align-items:flex-start"><div style="flex:3"><h3 style="margin:0">${esc(b.name)}</h3><div class="mut">${esc(b.category||"")} · ${esc(b.municipality||"")}</div></div><div style="flex:0 0 auto"><span class="pill s-${b.status}">${b.status}</span> <button class="btn sec sm" onclick="$('#sheet').classList.remove('open')">✕</button></div></div>
+ <p class="mut" style="margin:8px 0">${esc(addr)||"Sin dirección en el mapa"} · <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}">Cómo llegar</a></p>
+ <p style="margin:6px 0">${b.phone?`📞 <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:"📞 sin teléfono"}<br>${b.website?`🌐 <a target="_blank" rel="noopener" href="${esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)}">${esc(b.website)}</a>`:"🌐 sin web (verifícalo en persona)"}${b.email?`<br>✉ ${esc(b.email)}`:""}</p>
+ <div class="row" style="margin:10px 0"><button class="btn" onclick="visitForm()">Registrar visita</button><button class="btn sec" onclick="editBiz()">Editar datos</button></div>
+ <h3>Historial</h3>${(vs&&vs.length)?vs.map(v=>`<div class="card"><b>${OUT[v.outcome]}</b> <span class="mut">· ${esc(profiles[v.user_id]?.full_name||"?")} · ${new Date(v.visited_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"})}</span>${v.feedback?`<div>${esc(v.feedback)}</div>`:""}${v.objection?`<div class="mut">Objeción: ${esc(v.objection)}</div>`:""}${v.price_discussed!=null?`<div class="mut">Precio hablado: ${esc(v.price_discussed)} €</div>`:""}${v.other_service_interest?`<div class="mut">Interés en otros servicios${v.other_service_note?": "+esc(v.other_service_note):""}</div>`:""}${v.next_step_date?`<div class="mut">Próximo paso: ${v.next_step_date}</div>`:""}</div>`).join(""):'<div class="mut">Sin visitas todavía.</div>'}`;
+ sh.classList.add("open");
+}
+window.visitForm=()=>{modal(`<h3>Visita a ${esc(cur.name)}</h3>
+<label>Resultado</label><select id="vo">${Object.entries(OUT).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+<label>Feedback (qué te dijeron)</label><textarea id="vf" rows="4"></textarea>
+<label>Objeción principal</label><input id="vj" placeholder="Ej: ya tengo web, es caro, no me interesa">
+<div class="row"><div><label>Precio hablado (€)</label><input id="vp" type="number" step="0.01"></div><div><label>Próximo paso (fecha)</label><input id="vd" type="date"></div></div>
+<label><input type="checkbox" id="vs" style="width:auto"> Le interesa otro servicio</label><input id="vn" placeholder="Cuál (SEO, agente IA, automatización...)">
+<div id="ve" class="mut"></div><div class="row"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="vok">Guardar visita</button></div>`);
+ $("#vok").onclick=async()=>{const r={business_id:cur.id,outcome:$("#vo").value,feedback:$("#vf").value.trim()||null,objection:$("#vj").value.trim()||null,price_discussed:$("#vp").value||null,other_service_interest:$("#vs").checked,other_service_note:$("#vn").value.trim()||null,next_step_date:$("#vd").value||null};
+  $("#vok").disabled=true;const {error}=await sb.from("visits").insert(r);if(error){$("#ve").textContent="Error: "+error.message;$("#vok").disabled=false;return}
+  closeModal();openBiz(cur.id);load()}};
+window.editBiz=()=>{modal(`<h3>Editar datos</h3><label>Nombre</label><input id="en" value="${esc(cur.name)}"><label>Teléfono</label><input id="ep" value="${esc(cur.phone||"")}"><label>Web</label><input id="ew" value="${esc(cur.website||"")}"><label>Email</label><input id="ee" value="${esc(cur.email||"")}">
+<label>Estado</label><select id="es">${Object.keys(COL).map(s=>`<option ${s===cur.status?"selected":""}>${s}</option>`).join("")}</select><div id="ee2" class="mut"></div><div class="row"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="eok">Guardar</button></div>`);
+ $("#eok").onclick=async()=>{const {error}=await sb.from("businesses").update({name:$("#en").value.trim()||cur.name,phone:$("#ep").value.trim()||null,website:$("#ew").value.trim()||null,email:$("#ee").value.trim()||null,status:$("#es").value}).eq("id",cur.id);if(error){$("#ee2").textContent="Error: "+error.message;return}closeModal();openBiz(cur.id);load()}};
+function addBiz(){const c=map.getCenter();modal(`<h3>Añadir negocio</h3><div class="mut">Se pondrá en el centro del mapa. Muévelo antes si hace falta.</div><label>Nombre</label><input id="an"><label>Municipio</label><select id="am">${MUNIS.map(m=>`<option>${esc(m)}</option>`).join("")}</select><label>Teléfono</label><input id="ap"><label>Web</label><input id="aw"><div id="ae" class="mut"></div><div class="row"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="aok">Añadir</button></div>`);
+ $("#am").value=$("#f-mu").value||"Madrid";
+ $("#aok").onclick=async()=>{const n=$("#an").value.trim();if(!n){$("#ae").textContent="Pon un nombre";return}const {error}=await sb.from("businesses").insert({name:n,municipality:$("#am").value,lat:c.lat,lon:c.lng,phone:$("#ap").value.trim()||null,website:$("#aw").value.trim()||null,source:"manual"});if(error){$("#ae").textContent="Error: "+error.message;return}closeModal();load()}}
+async function loadMine(){
+ const el=$("#v-mine");el.innerHTML='<div class="mut">Cargando…</div>';
+ const {data}=await sb.from("visits").select("*,businesses(name,municipality,phone)").eq("user_id",me.id).order("visited_at",{ascending:false}).limit(300);
+ const today=new Date().toDateString();const hoy=(data||[]).filter(v=>new Date(v.visited_at).toDateString()===today);
+ const seg=(data||[]).filter(v=>v.next_step_date).sort((a,b)=>a.next_step_date.localeCompare(b.next_step_date));
+ const row=v=>`<div class="card" onclick="gotoBiz(${v.business_id})"><b>${esc(v.businesses?.name)}</b> <span class="mut">${esc(v.businesses?.municipality||"")}</span><br><span class="pill s-${v.outcome==="vendido"?"cliente":v.outcome==="rechaza"?"descartado":v.outcome==="no_estaba"?"visitado":"seguimiento"}">${OUT[v.outcome]}</span> <span class="mut">${new Date(v.visited_at).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"})}</span>${v.feedback?`<div>${esc(v.feedback)}</div>`:""}${v.next_step_date?`<div class="mut">Próximo paso: ${v.next_step_date}</div>`:""}</div>`;
+ el.innerHTML=`<h3>Hoy (${hoy.length})</h3>${hoy.map(row).join("")||'<div class="mut">Aún no has registrado visitas hoy.</div>'}<h3>Próximos pasos</h3>${seg.slice(0,30).map(row).join("")||'<div class="mut">Ninguno.</div>'}<h3>Todas (${(data||[]).length})</h3>${(data||[]).slice(0,100).map(row).join("")}`;
+}
+window.gotoBiz=async id=>{const {data:b}=await sb.from("businesses").select("lat,lon").eq("id",id).single();document.querySelector('nav [data-v=map]').click();map.setView([b.lat,b.lon],17);setTimeout(()=>openBiz(id),400)};
+async function loadAdmin(){
+ const el=$("#v-admin");el.innerHTML='<div class="mut">Cargando…</div>';
+ const [{data:vs},{data:ps},{count:tot},{count:cl}]=await Promise.all([sb.from("visits").select("*,businesses(name,municipality,phone,email)").order("visited_at",{ascending:false}).limit(5000),sb.from("profiles").select("*"),sb.from("businesses").select("id",{count:"exact",head:true}),sb.from("businesses").select("id",{count:"exact",head:true}).neq("status","pendiente")]);
+ const by={};(ps||[]).forEach(p=>by[p.id]={p,v:0,i:0,s:0,r:0,o:0});
+ const obj={};(vs||[]).forEach(v=>{const x=by[v.user_id]||(by[v.user_id]={p:{full_name:"?"},v:0,i:0,s:0,r:0,o:0});x.v++;if(v.outcome==="interesado"||v.outcome==="volver")x.i++;if(v.outcome==="vendido")x.s++;if(v.outcome==="rechaza")x.r++;if(v.other_service_interest)x.o++;if(v.objection){const k=v.objection.toLowerCase().trim();obj[k]=(obj[k]||0)+1}});
+ const other=(vs||[]).filter(v=>v.other_service_interest);
+ el.innerHTML=`<div class="card"><b>${tot}</b> negocios en el mapa · <b>${cl}</b> ya tocados</div>
+ <h3>Por vendedor</h3><div class="card" style="overflow:auto"><table><tr><th>Vendedor</th><th>Visitas</th><th>Interesados</th><th>Ventas</th><th>Rechazos</th><th>Conv.</th></tr>${Object.values(by).map(x=>`<tr><td>${esc(x.p.full_name||x.p.email)}</td><td>${x.v}</td><td>${x.i}</td><td>${x.s}</td><td>${x.r}</td><td>${x.v?Math.round(100*x.s/x.v)+"%":"-"}</td></tr>`).join("")}</table></div>
+ <h3>Objeciones más repetidas</h3><div class="card">${Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,n])=>`<div>${n}× ${esc(k)}</div>`).join("")||'<span class="mut">Aún no hay.</span>'}</div>
+ <h3>Interesados en otros servicios (${other.length})</h3>${other.slice(0,30).map(v=>`<div class="card" onclick="gotoBiz(${v.business_id})"><b>${esc(v.businesses?.name)}</b> <span class="mut">${esc(v.businesses?.municipality||"")}</span><div>${esc(v.other_service_note||"")}</div><div class="mut">${esc(profiles[v.user_id]?.full_name||"")}</div></div>`).join("")||'<div class="mut">Ninguno todavía.</div>'}
+ <h3>Equipo y zonas</h3>${(ps||[]).map(p=>`<div class="card"><b>${esc(p.full_name||p.email)}</b> <span class="mut">${esc(p.email)} · ${p.role}</span><label>Zonas (municipios separados por coma; vacío = todo)</label><input data-z="${p.id}" value="${esc((p.zones||[]).join(", "))}"><button class="btn sm" onclick="saveZ('${p.id}')">Guardar zonas</button></div>`).join("")}
+ <button class="btn sec" onclick="exportCsv()">Exportar visitas (CSV)</button>`;
+ window._vs=vs;
+}
+window.saveZ=async id=>{const v=document.querySelector(`[data-z="${id}"]`).value.split(",").map(s=>s.trim()).filter(Boolean);const bad=v.filter(z=>!MUNIS.includes(z));if(bad.length){alert("No existen: "+bad.join(", "));return}const {error}=await sb.from("profiles").update({zones:v}).eq("id",id);alert(error?error.message:"Guardado");if(!error&&profiles[id])profiles[id].zones=v};
+window.exportCsv=()=>{const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';const rows=[["fecha","vendedor","negocio","municipio","telefono","resultado","feedback","objecion","precio","otro_servicio","nota_otro","proximo_paso"]];(window._vs||[]).forEach(v=>rows.push([v.visited_at,profiles[v.user_id]?.full_name,v.businesses?.name,v.businesses?.municipality,v.businesses?.phone,v.outcome,v.feedback,v.objection,v.price_discussed,v.other_service_interest,v.other_service_note,v.next_step_date]));const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="visitas.csv";a.click()};
+sb.auth.getSession().then(({data})=>{if(data.session)boot();else $("#login").style.display="flex"});
+</script></body></html>
