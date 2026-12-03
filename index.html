@@ -31,7 +31,14 @@ label{font-size:12px;color:var(--mut);font-weight:600}
 .brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 18px;text-align:center}
 .brand .mark{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(78,133,219,.5),rgba(12,49,166,.5));border:1px solid var(--line)}
 .brand h1{margin:0;font-size:24px;font-weight:800;letter-spacing:.01em}.brand .mut{font-size:13px}
-#err{color:#ff9a9a;font-size:13px;min-height:18px}
+#err,#perr{color:#ff9a9a;font-size:13px;min-height:18px;text-align:center}
+#pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 8px}
+.pc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--tx);font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,background .15s}
+.pc:active{transform:scale(.96)}.pc:hover{background:rgba(255,255,255,.08)}
+.av{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#e8f0ff;border:1px solid rgba(255,255,255,.12)}
+.av.big{width:84px;height:84px;font-size:34px}
+.av.c0{background:#2c4f9e}.av.c1{background:#37607a}.av.c2{background:#4a4f9a}.av.c3{background:#2f6b66}
+.pc small{font-weight:600;font-size:11px;color:var(--mut);margin-top:-6px}
 #app{display:none;height:100%;flex-direction:column}
 header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:rgba(3,12,48,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:relative;z-index:900}
 header b{flex:1;font-size:16px;font-weight:700}
@@ -100,16 +107,17 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;b
 .btn.wa{background:linear-gradient(135deg,#25a35a,#128c4a)}
 .pend{display:inline-block;margin-left:6px;font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(224,168,46,.2);color:#f3cc72}
 </style></head><body>
-<div id="login"><form class="box" id="lf"><div class="brand"><div class="mark"><svg width="32" height="32" style="fill:none;stroke:#8acdec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h1>Mapa Madrid</h1><div class="mut">Entra con tu correo y contraseña.</div></div>
-<label>Usuario o correo</label><input id="em" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
-<label>Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
-<div id="err"></div><button class="btn" style="width:100%;margin-top:4px">Entrar</button></form></div>
+<div id="login"><div class="box" id="pick"><div class="brand"><div class="mark"><svg width="32" height="32" style="fill:none;stroke:#8acdec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h1>Mapa Madrid</h1><div class="mut" id="ptitle">¿Quién eres?</div></div>
+<div id="pgrid"></div><div id="perr"></div></div>
+<form class="box" id="lf" style="display:none"><div class="brand"><div class="av big" id="lav"></div><h1 id="lname"></h1><div class="mut">Escribe tu contraseña</div></div>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+<div id="err"></div><button class="btn" style="width:100%;margin-top:4px">Entrar</button><button type="button" class="btn sec" id="lback" style="width:100%;margin-top:8px">Cambiar de perfil</button></form></div>
 <div id="gate"><form class="box" id="gf"><div class="brand"><div class="mark"><svg width="32" height="32" viewBox="0 0 24 24" style="fill:none;stroke:#8acdec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h1>Código de equipo</h1><div class="mut">Introduce el código que te dio Samuel.</div></div>
 <input id="tcode" type="password" autocomplete="off" autocapitalize="off" placeholder="Código" required><div id="gerr" style="color:#ff9a9a;font-size:13px;min-height:18px"></div><button class="btn" style="width:100%">Continuar</button></form></div>
 <div id="force"><form class="box" id="ff"><div class="brand"><div class="mark"><svg width="32" height="32" viewBox="0 0 24 24" style="fill:none;stroke:#8acdec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="8" cy="15" r="4"/><path d="M11 12.5 20 4M16 8l3 3"/></svg></div><h1>Cambia tu contraseña</h1><div class="mut">Es obligatorio antes de usar el mapa. Elige una nueva, de al menos 8 caracteres.</div></div>
 <label>Nueva contraseña</label><input id="fp1" type="password" autocomplete="new-password" required><label>Repítela</label><input id="fp2" type="password" autocomplete="new-password" required><div id="ferr" style="color:#ff9a9a;font-size:13px;min-height:18px"></div><button class="btn" style="width:100%">Guardar y entrar</button><button type="button" class="btn sec" id="fout" style="width:100%;margin-top:8px">Salir</button></form></div>
 <div id="app">
-<header><b id="hi">Mapa Madrid</b><span id="net"></span><button class="btn sec sm" id="bpw">Contraseña</button><button class="btn sec sm" id="bout">Salir</button></header>
+<header><b id="hi">Mapa Madrid</b><span id="net"></span><button class="btn sec sm" id="bpw">Contraseña</button><button class="btn sec sm" id="bout">Cambiar de perfil</button></header>
 <main>
 <section class="view on" id="v-home"></section>
 <section class="view" id="v-map">
@@ -167,18 +175,34 @@ let me=null,profiles={},map,layer,canvas,cur=null,loadT=null,reqId=0;
 ["#f-mu","#n-mu"].forEach(id=>MUNIS.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$(id).appendChild(o)}));
 const SCR=["login","gate","force","app"];
 function show(n){SCR.forEach(x=>$("#"+x).style.display=(x===n?(x==="app"?"flex":"flex"):"none"))}
-$("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";if(!online()){$("#err").textContent="Necesitas conexión para entrar la primera vez.";return}const {error}=await sb.auth.signInWithPassword({email:(v=>v.includes("@")?v:v+"@mapa.es.invalid")($("#em").value.trim().toLowerCase()),password:$("#pw").value});if(error)$("#err").textContent="Correo o contraseña incorrectos.";else boot()};
+let curH=null;const AVC=h=>{let n=0;for(const ch of h)n+=ch.charCodeAt(0);return "c"+(n%4)};
+function profOf(p){return '<div class="av '+AVC(p.handle)+'">'+esc((p.full_name||"?")[0].toUpperCase())+'</div><span>'+esc(p.full_name)+'</span>'+(p.role==="admin"?'<small>Admin</small>':'')}
+async function showPicker(){show("login");$("#lf").style.display="none";$("#pick").style.display="";$("#perr").textContent="";
+ let list=null;const tc=sessionStorage.getItem("tc")||null;
+ if(online()){try{const {data,error}=await sb.rpc("list_profiles",{c:tc});if(!error&&data&&data.length){list=data;localStorage.setItem("mapa_profs",JSON.stringify(data))}}catch(e){}}
+ if(!list){try{list=JSON.parse(localStorage.getItem("mapa_profs")||"null")}catch(e){}}
+ if(!list||!list.length){$("#pgrid").innerHTML="";$("#perr").textContent=online()?"No se pudo cargar la lista. Reintenta.":"Sin conexión. Necesitas red para entrar.";return}
+ $("#pgrid").innerHTML=list.map(p=>'<button type="button" class="pc" data-h="'+esc(p.handle)+'" data-n="'+esc(p.full_name)+'" data-r="'+esc(p.role)+'">'+profOf(p)+'</button>').join("");
+ $("#pgrid").querySelectorAll(".pc").forEach(b=>b.onclick=()=>pickProf(b.dataset.h,b.dataset.n))}
+function pickProf(h,n){curH=h;$("#lav").className="av big "+AVC(h);$("#lav").textContent=(n||"?")[0].toUpperCase();$("#lname").textContent=n;$("#pw").value="";$("#err").textContent="";$("#pick").style.display="none";$("#lf").style.display="";setTimeout(()=>$("#pw").focus(),50)}
+$("#lback").onclick=()=>showPicker();
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";if(!online()){$("#err").textContent="Necesitas conexión para entrar.";return}
+ const {data:em}=await sb.rpc("login_email",{h:curH,c:sessionStorage.getItem("tc")||null});
+ if(!em){$("#err").textContent="No se pudo entrar. Vuelve a elegir tu perfil.";return}
+ const {error}=await sb.auth.signInWithPassword({email:em,password:$("#pw").value});
+ if(error)$("#err").textContent="Contraseña incorrecta.";else boot()};
+async function switchProfile(){if(!online()){alert("Necesitas conexión para cambiar de perfil.");return}await sb.auth.signOut();localStorage.removeItem("mapa_me");location.reload()}
 let gateMode="pre";
 $("#gf").onsubmit=async e=>{e.preventDefault();const c=$("#tcode").value;$("#gerr").textContent="";let ok=false;
- if(gateMode==="pre"){const {data}=await sb.rpc("check_team_code",{c});ok=data===true;if(ok){sessionStorage.setItem("tc",c);show("login")}}
+ if(gateMode==="pre"){const {data}=await sb.rpc("check_team_code",{c});ok=data===true;if(ok){sessionStorage.setItem("tc",c);showPicker()}}
  else{const {data}=await sb.rpc("unlock",{c});ok=data===true;if(ok){sessionStorage.setItem("tc",c);boot()}}
  if(!ok){$("#gerr").textContent="Código incorrecto.";$("#tcode").value=""}};
 $("#ff").onsubmit=async e=>{e.preventDefault();const a=$("#fp1").value,b=$("#fp2").value,er=$("#ferr");er.textContent="";
  if(a.length<8){er.textContent="Mínimo 8 caracteres.";return}if(a!==b){er.textContent="Las dos contraseñas no coinciden.";return}
  if(/^(1234|123456|12345678|password|contraseña)$/i.test(a)){er.textContent="Esa contraseña es demasiado simple.";return}
  const {error}=await sb.auth.updateUser({password:a});if(error){er.textContent=error.message;return}boot()};
-$("#fout").onclick=async()=>{await sb.auth.signOut();localStorage.removeItem("mapa_me");location.reload()};
-$("#bout").onclick=async()=>{await sb.auth.signOut();localStorage.removeItem("mapa_me");sessionStorage.removeItem("tc");location.reload()};
+$("#fout").onclick=switchProfile;
+$("#bout").onclick=switchProfile;
 $("#bpw").onclick=()=>{modal(`<h3>Cambiar contraseña</h3><label>Nueva contraseña (mín. 8)</label><input id="np" type="password" autocomplete="new-password"><div id="pe" class="mut"></div><div class="row"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="npok">Guardar</button></div>`);$("#npok").onclick=async()=>{const v=$("#np").value;if(v.length<8){$("#pe").textContent="Mínimo 8 caracteres";return}if(!online()){$("#pe").textContent="Necesitas conexión";return}const {error}=await sb.auth.updateUser({password:v});$("#pe").textContent=error?error.message:"Contraseña cambiada";if(!error)setTimeout(closeModal,900)}};
 function modal(h){$("#min").innerHTML=h;$("#modal").classList.add("open")}function closeModal(){$("#modal").classList.remove("open")}
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
@@ -210,13 +234,13 @@ async function boot(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){
   let req=false;try{const {data}=await sb.rpc("team_code_required");req=data===true}catch(e){}
-  if(req&&!sessionStorage.getItem("tc")&&online()){gateMode="pre";show("gate")}else show("login");return}
+  if(req&&!sessionStorage.getItem("tc")&&online()){gateMode="pre";show("gate")}else showPicker();return}
  const cached=JSON.parse(localStorage.getItem("mapa_me")||"null");
  const offlineStart=()=>{if(cached&&cached.id===session.user.id){start(cached,true);return true}return false};
  if(!online()&&offlineStart())return;
  const {data:st,error:e0}=await sb.rpc("my_status");
  if(e0&&isNet(e0)&&offlineStart())return;
- if(e0||!st||!st.has_profile){await sb.auth.signOut();show("login");$("#err").textContent="Tu usuario no tiene acceso. Habla con Samuel.";return}
+ if(e0||!st||!st.has_profile){await sb.auth.signOut();await showPicker();$("#perr").textContent="Ese perfil no tiene acceso. Habla con Samuel.";return}
  if(st.code_required&&!st.unlocked){const c=sessionStorage.getItem("tc");let ok=false;if(c){const {data}=await sb.rpc("unlock",{c});ok=data===true}
   if(!ok){gateMode="unlock";show("gate");return}}
  if(st.must_change){show("force");return}
