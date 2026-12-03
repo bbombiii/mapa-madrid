@@ -1,4 +1,4 @@
-const V="mapa-v3",TILES="mapa-tiles-v1";
+const V="mapa-v4",TILES="mapa-tiles-v1";
 const SHELL=["./","index.html","manifest.json","icon.svg","icon-192.png","apple-touch-icon.png"];
 const CDN=["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js","https://unpkg.com/leaflet@1.9.4/dist/leaflet.css","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://bbombiii.github.io/pjs-latin.woff2?v=1"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(V);await Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:"reload"})).catch(()=>{})));await Promise.all(CDN.map(async u=>{try{const r=await fetch(u,{mode:"no-cors"});await c.put(u,r)}catch(_){}}));self.skipWaiting()})())});
