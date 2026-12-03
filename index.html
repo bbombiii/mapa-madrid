@@ -137,6 +137,42 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;b
 .tt .tb{flex:1}.tt input{flex:1 1 100%!important}
 @media(max-width:820px){#tbl .th{padding:4px 12px 2px}.tt{padding:2px 12px 6px}.tt .tb{padding:7px 4px;font-size:12px}#tfp{max-height:34%}#tfp.open~#tsel{display:none!important}#tt2 td{padding:8px 8px}}
 .tempty{padding:30px;text-align:center;color:var(--mut)}
+
+#con{position:fixed;inset:0;z-index:1400;display:none;flex-direction:column;background:#020d3a;color:var(--tx)}#con.open{display:flex}
+#con .bar{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#041048;border-bottom:1px solid var(--line)}
+#con .bar b{font-size:16px;font-weight:800;margin-right:14px}
+#con .tab{padding:8px 14px;border-radius:10px;border:0;background:none;color:var(--mut);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}#con .tab.on{background:var(--surface2);color:var(--tx)}
+#con .sp{flex:1}
+#con .body{flex:1;min-height:0;display:none}#con .body.on{display:flex}
+#c-neg{display:none}#c-neg.on{display:grid;grid-template-columns:250px minmax(0,1fr) 440px;grid-template-rows:minmax(0,1fr)}
+.cside{overflow:auto;padding:12px;border-right:1px solid var(--line);background:#031043}
+.cside h4{margin:14px 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.cside h4:first-child{margin-top:2px}
+.cside select,.cside input[type=date],.cside input[type=text]{width:100%;margin:3px 0;padding:7px 9px;border-radius:10px;font-size:13px}
+.cside .chips{margin-top:2px}.cside .chip{padding:4px 10px;font-size:12px}
+.cmid{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ctool{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ctool input{flex:1 1 220px;margin:0;padding:8px 12px;border-radius:11px}
+.cbulk{display:none;gap:8px;align-items:center;padding:7px 12px;background:rgba(78,133,219,.2);border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}.cbulk.on{display:flex}.cbulk select,.cbulk input{margin:0;width:auto;padding:6px 8px;border-radius:9px;font-size:13px}
+.cwrap{flex:1;overflow:auto;min-height:0}
+#ct{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+#ct th{position:sticky;top:0;z-index:2;background:#07185a;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--mut);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}#ct th.srt{color:var(--ac)}
+#ct td{padding:7px 10px;border-bottom:1px solid rgba(170,210,255,.08);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+#ct tbody tr:nth-child(even) td{background:rgba(255,255,255,.022)}#ct tbody tr:hover td{background:rgba(78,133,219,.14)}#ct tbody tr.sel td{background:rgba(78,133,219,.3)}
+#ct td.ed{cursor:cell}#ct td.ed:hover{outline:1px dashed rgba(138,205,236,.5);outline-offset:-3px}
+#ct td input,#ct td select{margin:0;padding:4px 6px;font-size:13px;border-radius:7px;width:100%;min-width:90px}
+#ct td:first-child,#ct th:first-child{width:34px;position:sticky;left:0;z-index:1;background:#05134f}#ct th:first-child{z-index:3}
+#ct input[type=checkbox]{width:16px;height:16px;margin:0}
+.cfoot{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}.cfoot span{flex:1;text-align:center}.cfoot select{margin:0;width:auto;padding:5px 8px;border-radius:9px;font-size:12.5px}
+.cright{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line)}
+#cmap{height:42%;min-height:200px;background:#0a1330}
+#cfi{flex:1;overflow:auto;padding:12px 14px;background:#031043;border-top:1px solid var(--line)}
+#cfi h3{margin:0 0 8px;font-size:16px}#cfi label{font-size:11px;font-weight:700;color:var(--mut);margin:8px 0 2px;display:block}#cfi input,#cfi select,#cfi textarea{margin:0;padding:7px 9px;border-radius:9px;font-size:13px;width:100%}
+#cfi .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cvis{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:12.5px;background:rgba(255,255,255,.03)}
+.cpage{padding:16px 20px;overflow:auto;flex:1;width:100%}.cpage table{border-collapse:collapse;width:100%;font-size:13px}.cpage th{text-align:left;padding:8px 10px;color:var(--mut);font-size:11.5px;border-bottom:1px solid var(--line)}.cpage td{padding:8px 10px;border-bottom:1px solid rgba(170,210,255,.08)}
+.cpage .card{max-width:760px}.cpage h3{margin:4px 0 10px}.cpage select,.cpage input:not([type=checkbox]){margin:0;width:auto;padding:6px 9px;border-radius:9px;font-size:13px}
+.kb{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;font-size:11.5px;background:rgba(255,255,255,.06);margin:0 2px}
+#bcon{display:none}@media(min-width:960px){#bcon.adm{display:inline-block}}
+@media(max-width:959px){#con{display:none!important}}
 </style></head><body>
 <div id="login"><div class="box" id="pick"><div class="brand"><div class="mark"><svg width="32" height="32" style="fill:none;stroke:#8acdec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h1>Mapa Madrid</h1><div class="mut" id="ptitle">¿Quién eres?</div></div>
 <div id="pgrid"></div><div id="perr"></div></div>
@@ -148,7 +184,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;b
 <div id="force"><form class="box" id="ff"><div class="brand"><div class="mark"><svg width="32" height="32" viewBox="0 0 24 24" style="fill:none;stroke:#8acdec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="8" cy="15" r="4"/><path d="M11 12.5 20 4M16 8l3 3"/></svg></div><h1>Cambia tu contraseña</h1><div class="mut">Es obligatorio antes de usar el mapa. Elige una nueva, de al menos 8 caracteres.</div></div>
 <label>Nueva contraseña</label><input id="fp1" type="password" autocomplete="new-password" required><label>Repítela</label><input id="fp2" type="password" autocomplete="new-password" required><div id="ferr" style="color:#ff9a9a;font-size:13px;min-height:18px"></div><button class="btn" style="width:100%">Guardar y entrar</button><button type="button" class="btn sec" id="fout" style="width:100%;margin-top:8px">Salir</button></form></div>
 <div id="app">
-<header><b id="hi">Mapa Madrid</b><span id="net"></span><button class="btn sec sm" id="bpw">Contraseña</button><button class="btn sec sm" id="bout">Cambiar de perfil</button></header>
+<header><b id="hi">Mapa Madrid</b><span id="net"></span><button class="btn sec sm" id="bcon">Consola</button><button class="btn sec sm" id="bpw">Contraseña</button><button class="btn sec sm" id="bout">Cambiar de perfil</button></header>
 <main>
 <section class="view on" id="v-home"></section>
 <section class="view" id="v-map">
@@ -195,6 +231,28 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;b
 <nav><button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Inicio</button><button data-v="map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mapa</button><button data-v="biz"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Negocios</button><button data-v="seg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>Seguimiento</button><button data-v="admin" id="nadmin" style="display:none"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Análisis</button></nav>
 </div>
 <div id="sheet"></div>
+<div id="con"><div class="bar"><b>Consola de administración</b><button class="tab on" data-t="neg">Negocios</button><button class="tab" data-t="usr">Usuarios</button><button class="tab" data-t="act">Actividad</button><button class="tab" data-t="io">Importar / exportar</button><button class="tab" data-t="set">Ajustes</button><span class="sp"></span><button class="btn sec sm" id="chelp">Atajos <span class="kb">?</span></button><button class="btn sec sm" id="cclose">Cerrar <span class="kb">Esc</span></button></div>
+<div class="body on" id="c-neg">
+<div class="cside"><h4>Vistas guardadas</h4><div id="cviews"></div><div style="display:flex;gap:6px;margin-top:6px"><button class="tb" id="cvsave" style="flex:1">Guardar vista actual</button></div>
+<h4>Estado</h4><div class="chips" id="cf-st"></div><h4>Categoría</h4><div class="chips" id="cf-cat"></div>
+<h4>Contacto</h4><select id="cf-web"><option value="">Web: todas</option><option value="con">Con web</option><option value="sin">Sin web</option></select><select id="cf-tel"><option value="">Teléfono: todos</option><option value="con">Con teléfono</option><option value="sin">Sin teléfono</option></select><select id="cf-mail"><option value="">Email: todos</option><option value="con">Con email</option><option value="sin">Sin email</option></select>
+<h4>Zona</h4><select id="cf-mu"><option value="">Todos los municipios</option></select><label class="chip" style="margin-top:6px"><input type="checkbox" id="cf-bd"><span>Solo lo visible en el mapa</span></label>
+<h4>Vendedor</h4><select id="cf-asg"><option value="">Asignado: cualquiera</option><option value="none">Sin asignar</option></select><select id="cf-ven"><option value="">Visitado por: cualquiera</option></select>
+<h4>Última visita</h4><input type="date" id="cf-from"><input type="date" id="cf-to">
+<button class="tb" id="cf-clr" style="width:100%;margin-top:12px">Limpiar filtros</button></div>
+<div class="cmid"><div class="ctool"><input id="cq" placeholder="Buscar nombre o calle   ( / )" autocomplete="off"><button class="tb" id="ccols">Columnas</button><button class="tb" id="cnew">+ Nuevo negocio <span class="kb">N</span></button><button class="tb" id="cexp">CSV</button><span id="ccnt" class="mut" style="margin-left:6px"></span></div>
+<div class="cbulk" id="cbulk"><b id="cbn"></b><select id="cb-st"><option value="">Estado…</option></select><select id="cb-asg"><option value="">Asignar a…</option><option value="__none">Sin asignar</option></select><input id="cb-mu" placeholder="Municipio…" list="dl-mu" style="width:130px"><input id="cb-cat" placeholder="Categoría…" list="dl-cat" style="width:130px"><button class="tb" id="cb-ap">Aplicar</button><button class="tb" id="cb-all">Seleccionar todos los filtrados</button><button class="tb" id="cb-del" style="border-color:#b42318;color:#ffb4ac">Borrar</button><button class="tb" id="cb-x">Quitar</button></div>
+<div id="ccolp" style="display:none;padding:8px 12px;border-bottom:1px solid var(--line)"></div>
+<div class="cwrap"><table id="ct"><thead></thead><tbody></tbody></table></div>
+<div class="cfoot"><button class="tb" id="cprev">‹</button><span id="cpg"></span><button class="tb" id="cnext">›</button><select id="cps"><option>50</option><option selected>100</option><option>200</option></select></div></div>
+<div class="cright"><div id="cmap"></div><div id="cfi"><div class="mut">Elige un negocio en la tabla o el mapa para ver y editar su ficha.</div></div></div>
+</div>
+<div class="body" id="c-usr"><div class="cpage" id="cusr"></div></div>
+<div class="body" id="c-act"><div class="cpage" id="cact"></div></div>
+<div class="body" id="c-io"><div class="cpage" id="cio"></div></div>
+<div class="body" id="c-set"><div class="cpage" id="cset"></div></div>
+<datalist id="dl-mu"></datalist><datalist id="dl-cat"></datalist>
+</div>
 <div class="modal" id="modal"><div class="in" id="min"></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -274,7 +332,7 @@ setInterval(()=>{if(me)flushQueue()},30000);
 function start(m,offline){
  me=m;profiles[m.id]=profiles[m.id]||m;localStorage.setItem("mapa_me",JSON.stringify({id:m.id,full_name:m.full_name,email:m.email,role:m.role}));
  show("app");$("#hi").textContent="Hola, "+(m.full_name||m.email);
- $("#nadmin").style.display=m.role==="admin"?"":"none";
+ $("#nadmin").style.display=m.role==="admin"?"":"none";$("#bcon").classList.toggle("adm",m.role==="admin");
  qcount();flushQueue();go("map");
 }
 async function boot(){
@@ -462,6 +520,228 @@ async function tExport(){if(!online())return;$("#texp").textContent="…";
  const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  const csv="\ufeff"+h.join(";")+"\n"+data.map(b=>[b.name,catName(b.category),b.municipality,b.street,b.housenumber,b.postcode,b.status,b.phone,b.website,b.email,b.last_visit_at||""].map(c).join(";")).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="negocios.csv";a.click()}
+
+/* ===== Consola de administración (escritorio) ===== */
+const CF={q:"",cats:new Set(),sts:new Set(),web:"",tel:"",mail:"",mu:"",ven:"",asg:"",from:"",to:"",bounds:false,sort:"name",dir:"asc",page:0,ps:100,sel:new Set(),rows:[],count:0,focus:null,bizCache:{}};
+const CCOLS=[["name","Nombre","name"],["category","Categoría","category"],["municipality","Municipio","municipality"],["street","Calle","street"],["housenumber","Nº","housenumber"],["postcode","CP","postcode"],["status","Estado","status"],["assigned_to","Asignado","assigned_to"],["phone","Teléfono","phone"],["website","Web","website"],["email","Email","email"],["last_visit_at","Última visita","last_visit_at"],["source","Origen","source"],["id","ID","id"]];
+let ccols=(()=>{try{return JSON.parse(localStorage.getItem("mapa_ccols")||"null")}catch(e){return null}})()||["name","category","municipality","street","status","assigned_to","phone","website","email","last_visit_at"];
+const CEDIT=new Set(["name","category","municipality","street","housenumber","postcode","status","assigned_to","phone","website","email"]);
+let cmap=null,clayer=null,cInited=false,cTab="neg",cT=null,cTimer=null;
+const cname=id=>(profiles[id]&&profiles[id].full_name)||"";
+const isDesk=()=>window.innerWidth>=960;
+function cChips(el,items,set){el.innerHTML=items.map(([k,l])=>'<label class="chip"><input type="checkbox" data-k="'+k+'"'+(set.has(k)?" checked":"")+'><span>'+esc(l)+'</span></label>').join("");el.querySelectorAll("input").forEach(i=>i.onchange=()=>{i.checked?set.add(i.dataset.k):set.delete(i.dataset.k);cReload()})}
+const cReload=()=>{clearTimeout(cTimer);cTimer=setTimeout(()=>cLoad(true),250)};
+function cOpt(sel,v,l){const o=document.createElement("option");o.value=v;o.textContent=l;sel.appendChild(o)}
+function cFillUsers(){["cf-asg","cb-asg","cf-ven"].forEach(id=>{const e=$("#"+id);[...e.options].forEach(o=>{if(o.dataset.u)o.remove()});Object.values(profiles).filter(p=>p.full_name&&p.active!==false).forEach(p=>{cOpt(e,p.id,p.full_name);e.lastChild.dataset.u=1})})}
+async function cOpen(tab){
+ if(!me||me.role!=="admin"||!isDesk())return;
+ $("#con").classList.add("open");
+ if(!cInited){await cInit();cInited=true}
+ cTabGo(tab||cTab)}
+function cClose(){$("#con").classList.remove("open");closeModal()}
+async function cInit(){
+ const {data:ps}=await sb.from("profiles").select("*");(ps||[]).forEach(p=>profiles[p.id]=p);
+ cChips($("#cf-st"),STL.map(x=>[x,x]),CF.sts);cChips($("#cf-cat"),Object.entries(CATL),CF.cats);
+ MUNIS.forEach(m=>{cOpt($("#cf-mu"),m,m);const o=document.createElement("option");o.value=m;$("#dl-mu").appendChild(o)});
+ Object.entries(CAT).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.label=v;$("#dl-cat").appendChild(o)});
+ STL.forEach(x=>cOpt($("#cb-st"),x,x));cFillUsers();
+ [["cf-web","web"],["cf-tel","tel"],["cf-mail","mail"],["cf-mu","mu"],["cf-ven","ven"],["cf-asg","asg"],["cf-from","from"],["cf-to","to"]].forEach(([id,k])=>$("#"+id).onchange=()=>{CF[k]=$("#"+id).value;cReload()});
+ $("#cf-bd").onchange=()=>{CF.bounds=$("#cf-bd").checked;cLoad(true)};
+ $("#cq").oninput=()=>{CF.q=$("#cq").value;cReload()};
+ $("#cf-clr").onclick=()=>cApply({});
+ document.querySelectorAll("#con .tab").forEach(b=>b.onclick=()=>cTabGo(b.dataset.t));
+ $("#cclose").onclick=cClose;$("#chelp").onclick=cHelp;
+ $("#ccols").onclick=()=>{const p=$("#ccolp");p.style.display=p.style.display==="none"?"block":"none";cColsUI()};
+ $("#cnew").onclick=cNew;$("#cexp").onclick=()=>cExport();
+ $("#cprev").onclick=()=>{if(CF.page>0){CF.page--;cLoad(false)}};$("#cnext").onclick=()=>{if((CF.page+1)*CF.ps<CF.count){CF.page++;cLoad(false)}};
+ $("#cps").onchange=()=>{CF.ps=+$("#cps").value;cLoad(true)};
+ $("#cb-ap").onclick=cBulkApply;$("#cb-del").onclick=()=>cDelete([...CF.sel]);$("#cb-x").onclick=()=>{CF.sel.clear();cRender()};$("#cb-all").onclick=cSelAll;
+ $("#cvsave").onclick=cSaveView;
+ cmap=L.map("cmap",{zoomControl:true,preferCanvas:true}).setView([40.4168,-3.7038],11);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OSM"}).addTo(cmap);clayer=L.layerGroup().addTo(cmap);
+ cmap.on("moveend",()=>{if(CF.bounds)cReload()});
+ cViews()}
+function cApply(f){CF.q=f.q||"";CF.cats=new Set(f.cats||[]);CF.sts=new Set(f.sts||[]);["web","tel","mail","mu","ven","asg","from","to"].forEach(k=>CF[k]=f[k]||"");CF.bounds=false;
+ $("#cq").value=CF.q;["web","tel","mail","mu","ven","asg","from","to"].forEach(k=>$("#cf-"+k).value=CF[k]);$("#cf-bd").checked=false;
+ cChips($("#cf-st"),STL.map(x=>[x,x]),CF.sts);cChips($("#cf-cat"),Object.entries(CATL),CF.cats);cLoad(true)}
+function cTabGo(t){cTab=t;document.querySelectorAll("#con .tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("#con .body").forEach(b=>b.classList.toggle("on",b.id==="c-"+t));
+ if(t==="neg"){setTimeout(()=>cmap.invalidateSize(),50);cLoad(false)}if(t==="usr")cUsers();if(t==="act")cActivity();if(t==="io")cIO();if(t==="set")cSettings()}
+function cQuery(sel,count){
+ let q=sb.from("businesses").select(sel+(CF.ven?",visits!inner(user_id)":""),count?{count:"exact"}:undefined);
+ if(CF.cats.size)q=q.or([...CF.cats].map(g=>GRP[g]).join(","));
+ if(CF.sts.size)q=q.in("status",[...CF.sts]);
+ if(CF.mu)q=q.eq("municipality",CF.mu);
+ if(CF.web)q=CF.web==="sin"?q.is("website",null):q.not("website","is",null);
+ if(CF.tel)q=CF.tel==="sin"?q.is("phone",null):q.not("phone","is",null);
+ if(CF.mail)q=CF.mail==="sin"?q.is("email",null):q.not("email","is",null);
+ if(CF.asg)q=CF.asg==="none"?q.is("assigned_to",null):q.eq("assigned_to",CF.asg);
+ if(CF.ven)q=q.eq("visits.user_id",CF.ven);
+ if(CF.from)q=q.gte("last_visit_at",CF.from+"T00:00:00");if(CF.to)q=q.lte("last_visit_at",CF.to+"T23:59:59");
+ const t=CF.q.trim().replace(/[%,()*]/g," ").trim();if(t)q=q.or("name.ilike.%"+t+"%,street.ilike.%"+t+"%");
+ if(CF.bounds&&cmap){const b=cmap.getBounds();q=q.gte("lat",b.getSouth()).lte("lat",b.getNorth()).gte("lon",b.getWest()).lte("lon",b.getEast())}
+ return q}
+function cOrder(q){return q.order(CF.sort,{ascending:CF.dir==="asc",nullsFirst:false}).order("id")}
+const CSEL="id,name,category,municipality,street,housenumber,postcode,status,phone,website,email,last_visit_at,lat,lon,source,assigned_to,created_at";
+async function cLoad(reset){
+ if(reset)CF.page=0;if(!online()){$("#ccnt").textContent="Sin conexión";return}
+ $("#ccnt").textContent="Cargando…";
+ const {data,count,error}=await cOrder(cQuery(CSEL,true)).range(CF.page*CF.ps,CF.page*CF.ps+CF.ps-1);
+ if(error){$("#ccnt").textContent="Error: "+error.message;return}
+ CF.rows=data||[];CF.count=count??CF.count;CF.rows.forEach(r=>CF.bizCache[r.id]=r);cRender()}
+function cVal(k,b){
+ switch(k){
+  case "status":return '<span class="pill s-'+b.status+'">'+b.status+'</span>';
+  case "assigned_to":return b.assigned_to?esc(cname(b.assigned_to)||"?"):'<span class="mut">—</span>';
+  case "category":return esc((v=>v.charAt(0).toUpperCase()+v.slice(1))(catName(b.category)));
+  case "last_visit_at":return b.last_visit_at?new Date(b.last_visit_at).toLocaleDateString("es-ES"):'<span class="mut">—</span>';
+  case "website":return b.website?'<a href="'+esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)+'" target="_blank" rel="noopener" style="color:var(--ac)">'+esc(String(b.website).replace(/^https?:\/\/(www\.)?/,""))+'</a>':'<span class="mut">—</span>';
+  default:{const v=b[k];return v==null||v===""?'<span class="mut">—</span>':esc(v)}}}
+function cRender(){
+ const cols=CCOLS.filter(c=>ccols.includes(c[0]));
+ $("#ct thead").innerHTML='<tr><th><input type="checkbox" id="call"'+(CF.rows.length&&CF.rows.every(r=>CF.sel.has(r.id))?" checked":"")+'></th>'+cols.map(([k,l,db])=>'<th data-s="'+db+'" class="'+(CF.sort===db?"srt":"")+'">'+l+(CF.sort===db?(CF.dir==="asc"?" ▲":" ▼"):"")+'</th>').join("")+'</tr>';
+ $("#ct tbody").innerHTML=CF.rows.length?CF.rows.map(b=>'<tr data-id="'+b.id+'"'+(CF.focus===b.id?' class="sel"':"")+'><td><input type="checkbox" class="rs"'+(CF.sel.has(b.id)?" checked":"")+'></td>'+cols.map(c=>'<td data-k="'+c[0]+'"'+(CEDIT.has(c[0])?' class="ed"':"")+'>'+cVal(c[0],b)+'</td>').join("")+'</tr>').join(""):'<tr><td colspan="'+(cols.length+1)+'" style="padding:30px;text-align:center;color:var(--mut)">Ningún negocio con estos filtros.</td></tr>';
+ $("#ct thead").querySelectorAll("th[data-s]").forEach(th=>th.onclick=()=>{const s=th.dataset.s;if(CF.sort===s)CF.dir=CF.dir==="asc"?"desc":"asc";else{CF.sort=s;CF.dir="asc"}cLoad(true)});
+ $("#call").onchange=e=>{CF.rows.forEach(r=>e.target.checked?CF.sel.add(r.id):CF.sel.delete(r.id));cRender()};
+ $("#ct tbody").querySelectorAll("tr[data-id]").forEach(tr=>{const id=+tr.dataset.id;
+  tr.querySelector(".rs").onchange=e=>{e.target.checked?CF.sel.add(id):CF.sel.delete(id);cBulkUI()};
+  tr.onclick=e=>{if(e.target.closest("a,input,select"))return;cFocus(id)};
+  tr.querySelectorAll("td.ed").forEach(td=>td.ondblclick=()=>cEdit(td,id,td.dataset.k))});
+ const pages=Math.max(1,Math.ceil(CF.count/CF.ps));$("#cpg").textContent="Pág. "+(CF.page+1)+" de "+pages.toLocaleString("es-ES");
+ $("#cprev").disabled=CF.page===0;$("#cnext").disabled=(CF.page+1)*CF.ps>=CF.count;cBulkUI();cMarks()}
+function cBulkUI(){$("#cbulk").classList.toggle("on",CF.sel.size>0);$("#cbn").textContent=CF.sel.size.toLocaleString("es-ES")+" marcados";$("#ccnt").textContent=CF.count.toLocaleString("es-ES")+" negocios"}
+function cMarks(){clayer.clearLayers();const pts=[];CF.rows.forEach(b=>{const on=CF.focus===b.id||CF.sel.has(b.id);const m=L.circleMarker([b.lat,b.lon],{radius:on?10:6,color:on?"#fff":"#0b1c55",weight:on?3:1,fillColor:COL[b.status]||"#888",fillOpacity:.95});m.on("click",()=>cFocus(b.id,true));m.addTo(clayer);pts.push([b.lat,b.lon])});window._cpts=pts}
+function cFit(){if(window._cpts&&window._cpts.length)cmap.fitBounds(L.latLngBounds(window._cpts).pad(.15),{maxZoom:16})}
+function cColsUI(){$("#ccolp").innerHTML='<span class="mut" style="margin-right:8px">Columnas:</span>'+CCOLS.map(([k,l])=>'<label class="chip" style="margin:2px"><input type="checkbox" data-k="'+k+'"'+(ccols.includes(k)?" checked":"")+(k==="name"?" disabled":"")+'><span>'+l+'</span></label>').join("");
+ $("#ccolp").querySelectorAll("input").forEach(i=>i.onchange=()=>{ccols=CCOLS.map(c=>c[0]).filter(k=>k==="name"||$("#ccolp input[data-k="+k+"]").checked);localStorage.setItem("mapa_ccols",JSON.stringify(ccols));cRender()})}
+async function cSave(id,patch){const {error}=await sb.from("businesses").update(patch).eq("id",id);if(error){alert("No se pudo guardar: "+error.message);return false}Object.assign(CF.bizCache[id]||{},patch);const r=CF.rows.find(x=>x.id===id);if(r)Object.assign(r,patch);return true}
+function cEdit(td,id,k){
+ const b=CF.bizCache[id];let el;
+ if(k==="status"){el=document.createElement("select");STL.forEach(x=>cOpt(el,x,x));el.value=b.status}
+ else if(k==="assigned_to"){el=document.createElement("select");cOpt(el,"","— sin asignar");Object.values(profiles).filter(p=>p.full_name).forEach(p=>cOpt(el,p.id,p.full_name));el.value=b.assigned_to||""}
+ else{el=document.createElement("input");el.value=b[k]??"";if(k==="municipality")el.setAttribute("list","dl-mu");if(k==="category")el.setAttribute("list","dl-cat")}
+ td.innerHTML="";td.appendChild(el);el.focus();if(el.select)el.select();
+ let done=false;const fin=async ok=>{if(done)return;done=true;if(ok){let v=el.value.trim();if(v==="")v=null;if(k==="name"&&!v){alert("El nombre no puede estar vacío");cRender();return}if(v!==(b[k]??null)){if(k==="status"&&b.status!==v){}await cSave(id,{[k]:v})}}cRender();if(CF.focus===id)cFicha(id)};
+ el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();fin(true)}else if(e.key==="Escape"){e.stopPropagation();fin(false)}};el.onblur=()=>fin(true);if(el.tagName==="SELECT")el.onchange=()=>fin(true)}
+async function cFocus(id,scroll){CF.focus=id;document.querySelectorAll("#ct tbody tr").forEach(tr=>{const on=+tr.dataset.id===id;tr.classList.toggle("sel",on);if(on&&scroll)tr.scrollIntoView({block:"nearest"})});
+ const b=CF.bizCache[id];if(b)cmap.flyTo([b.lat,b.lon],Math.max(cmap.getZoom(),15),{duration:.5});cMarks();cFicha(id)}
+async function cFicha(id){
+ const {data:b}=await sb.from("businesses").select("*").eq("id",id).single();if(!b)return;CF.bizCache[id]=Object.assign(CF.bizCache[id]||{},b);
+ const {data:vs}=await sb.from("visits").select("*").eq("business_id",id).order("visited_at",{ascending:false});
+ const f=(k,l,t)=>'<label>'+l+'</label><input data-f="'+k+'" value="'+esc(b[k]??"")+'"'+(t?' type="'+t+'"':"")+'>';
+ $("#cfi").innerHTML='<h3>'+esc(b.name)+' <span class="pill s-'+b.status+'" style="font-size:11px">'+b.status+'</span></h3><div class="mut">ID '+b.id+' · origen '+esc(b.source||"")+(b.osm_id?" · "+esc(b.osm_id):"")+'</div>'
+ +f("name","Nombre")+'<div class="two"><div><label>Categoría</label><input data-f="category" list="dl-cat" value="'+esc(b.category??"")+'"></div><div><label>Municipio</label><input data-f="municipality" list="dl-mu" value="'+esc(b.municipality??"")+'"></div></div>'
+ +'<div class="two">'+'<div>'+f("street","Calle")+'</div><div class="two" style="gap:6px"><div>'+f("housenumber","Nº")+'</div><div>'+f("postcode","CP")+'</div></div></div>'
+ +'<div class="two"><div>'+f("phone","Teléfono")+'</div><div>'+f("email","Email")+'</div></div>'+f("website","Web")
+ +'<div class="two"><div><label>Estado</label><select data-f="status">'+STL.map(x=>'<option'+(x===b.status?" selected":"")+'>'+x+'</option>').join("")+'</select></div><div><label>Asignado a</label><select data-f="assigned_to"><option value="">— sin asignar</option>'+Object.values(profiles).filter(p=>p.full_name).map(p=>'<option value="'+p.id+'"'+(p.id===b.assigned_to?" selected":"")+'>'+esc(p.full_name)+'</option>').join("")+'</select></div></div>'
+ +'<div class="two"><div>'+f("lat","Latitud")+'</div><div>'+f("lon","Longitud")+'</div></div>'
+ +'<div style="display:flex;gap:8px;margin:12px 0"><button class="btn sm" id="cfs" style="flex:1">Guardar cambios</button><button class="btn sec sm" id="cfv">+ Visita</button><button class="btn red sm" id="cfd">Borrar</button></div><div id="cfm" class="mut"></div>'
+ +'<h3 style="margin-top:14px;font-size:14px">Historial de visitas ('+(vs||[]).length+')</h3>'+((vs||[]).map(v=>'<div class="cvis"><b>'+esc(OUT[v.outcome]||v.outcome)+'</b> · '+esc(cname(v.user_id)||"")+' · '+fmt(v.visited_at)+(v.feedback?'<div>'+esc(v.feedback)+'</div>':"")+(v.objection?'<div class="mut">Objeción: '+esc(v.objection)+'</div>':"")+(v.price_discussed!=null?'<div class="mut">Precio: '+esc(v.price_discussed)+'</div>':"")+(v.next_step_date?'<div class="mut">Próximo paso: '+esc(v.next_step_date)+'</div>':"")+'<div style="margin-top:6px"><button class="tb" data-ve="'+v.id+'">Editar</button> <button class="tb" data-vd="'+v.id+'">Borrar</button></div></div>').join("")||'<div class="mut">Sin visitas.</div>');
+ $("#cfs").onclick=async()=>{const p={};$("#cfi").querySelectorAll("[data-f]").forEach(e=>{let v=e.value.trim();if(v==="")v=null;if(e.dataset.f==="lat"||e.dataset.f==="lon")v=v==null?null:parseFloat(v);p[e.dataset.f]=v});
+  if(!p.name){$("#cfm").textContent="El nombre es obligatorio";return}if(p.lat==null||p.lon==null||isNaN(p.lat)||isNaN(p.lon)){$("#cfm").textContent="Latitud y longitud no válidas";return}
+  if(await cSave(id,p)){$("#cfm").textContent="Guardado";cRender();cFicha(id)}};
+ $("#cfd").onclick=()=>cDelete([id]);$("#cfv").onclick=()=>cVisitForm(id);
+ $("#cfi").querySelectorAll("[data-ve]").forEach(x=>x.onclick=()=>cVisitForm(id,(vs||[]).find(v=>v.id==x.dataset.ve)));
+ $("#cfi").querySelectorAll("[data-vd]").forEach(x=>x.onclick=async()=>{if(!confirm("¿Borrar esta visita?"))return;const {error}=await sb.from("visits").delete().eq("id",x.dataset.vd);if(error)alert(error.message);else cFicha(id)})}
+function cVisitForm(bid,v){v=v||{};modal('<h3>'+(v.id?"Editar visita":"Nueva visita")+'</h3><label>Resultado</label><select id="cv-o">'+Object.entries(OUT).map(([k,l])=>'<option value="'+k+'"'+(v.outcome===k?" selected":"")+'>'+l+'</option>').join("")+'</select><label>Comentario</label><textarea id="cv-f" rows="3">'+esc(v.feedback||"")+'</textarea><label>Objeción</label><input id="cv-ob" value="'+esc(v.objection||"")+'"><div class="row"><div><label>Precio</label><input id="cv-p" type="number" step="any" value="'+esc(v.price_discussed??"")+'"></div><div><label>Próximo paso</label><input id="cv-n" type="date" value="'+esc(v.next_step_date||"")+'"></div></div><label class="chip" style="margin-top:8px"><input type="checkbox" id="cv-s"'+(v.other_service_interest?" checked":"")+'><span>Interés en otros servicios</span></label><div class="row" style="margin-top:12px"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="cv-ok">Guardar</button></div>');
+ $("#cv-ok").onclick=async()=>{const p={outcome:$("#cv-o").value,feedback:$("#cv-f").value||null,objection:$("#cv-ob").value||null,price_discussed:$("#cv-p").value===""?null:+$("#cv-p").value,next_step_date:$("#cv-n").value||null,other_service_interest:$("#cv-s").checked};
+  const r=v.id?await sb.from("visits").update(p).eq("id",v.id):await sb.from("visits").insert(Object.assign({business_id:bid},p));if(r.error){alert(r.error.message);return}closeModal();cFicha(bid)}}
+function cNew(){const c=cmap.getCenter();modal('<h3>Nuevo negocio</h3><label>Nombre</label><input id="nn-n"><div class="row"><div><label>Municipio</label><input id="nn-m" list="dl-mu"></div><div><label>Categoría</label><input id="nn-c" list="dl-cat"></div></div><div class="row"><div><label>Teléfono</label><input id="nn-p"></div><div><label>Web</label><input id="nn-w"></div></div><div class="row"><div><label>Latitud</label><input id="nn-la" value="'+c.lat.toFixed(6)+'"></div><div><label>Longitud</label><input id="nn-lo" value="'+c.lng.toFixed(6)+'"></div></div><div class="mut" style="margin-top:6px">Por defecto, el centro del mapa de la consola.</div><div id="nn-e" class="mut" style="color:#ff9a9a"></div><div class="row" style="margin-top:10px"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="nn-ok">Crear</button></div>');
+ $("#nn-ok").onclick=async()=>{const n=$("#nn-n").value.trim(),la=parseFloat($("#nn-la").value),lo=parseFloat($("#nn-lo").value);if(!n||isNaN(la)||isNaN(lo)){$("#nn-e").textContent="Nombre y coordenadas son obligatorios";return}
+  const {data,error}=await sb.from("businesses").insert({name:n,municipality:$("#nn-m").value||null,category:$("#nn-c").value||null,phone:$("#nn-p").value||null,website:$("#nn-w").value||null,lat:la,lon:lo,source:"manual"}).select("id").single();
+  if(error){$("#nn-e").textContent=error.message;return}closeModal();await cLoad(false);cFocus(data.id)}}
+async function cDelete(ids){if(!ids.length)return;if(!confirm("¿Borrar "+ids.length+" negocio(s)? También se borran sus visitas. No se puede deshacer."))return;
+ for(let i=0;i<ids.length;i+=100){const {error}=await sb.from("businesses").delete().in("id",ids.slice(i,i+100));if(error){alert("Error: "+error.message);break}}
+ ids.forEach(i=>CF.sel.delete(i));if(ids.includes(CF.focus)){CF.focus=null;$("#cfi").innerHTML='<div class="mut">Negocio borrado.</div>'}cLoad(false)}
+async function cSelAll(){$("#cb-all").textContent="…";const {data,error}=await cOrder(cQuery("id",false)).range(0,4999);$("#cb-all").textContent="Seleccionar todos los filtrados";if(error){alert(error.message);return}(data||[]).forEach(r=>CF.sel.add(r.id));if(CF.count>5000)alert("Se seleccionaron los primeros 5.000 de "+CF.count.toLocaleString("es-ES"));cRender()}
+async function cBulkApply(){const p={};const st=$("#cb-st").value,as=$("#cb-asg").value,mu=$("#cb-mu").value.trim(),ca=$("#cb-cat").value.trim();
+ if(st)p.status=st;if(as)p.assigned_to=as==="__none"?null:as;if(mu)p.municipality=mu;if(ca)p.category=ca;
+ if(!Object.keys(p).length||!CF.sel.size){alert("Elige qué cambiar y marca negocios.");return}
+ if(!confirm("Aplicar "+Object.entries(p).map(([k,v])=>k+"="+(v??"(vacío)")).join(", ")+" a "+CF.sel.size+" negocios?"))return;
+ const ids=[...CF.sel];for(let i=0;i<ids.length;i+=100){const {error}=await sb.from("businesses").update(p).in("id",ids.slice(i,i+100));if(error){alert("Error: "+error.message);return}}
+ ["cb-st","cb-asg","cb-mu","cb-cat"].forEach(i=>$("#"+i).value="");cLoad(false)}
+async function cExport(){$("#cexp").textContent="…";const {data,error}=await cOrder(cQuery("name,category,municipality,street,housenumber,postcode,status,phone,website,email,lat,lon,last_visit_at,assigned_to",false)).range(0,4999);$("#cexp").textContent="CSV";if(error){alert(error.message);return}
+ cDownload("negocios.csv",["nombre","categoria","municipio","calle","numero","cp","estado","telefono","web","email","lat","lon","ultima_visita","asignado"],(data||[]).map(b=>[b.name,b.category,b.municipality,b.street,b.housenumber,b.postcode,b.status,b.phone,b.website,b.email,b.lat,b.lon,b.last_visit_at||"",cname(b.assigned_to)]))}
+function cDownload(name,head,rows){const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="\ufeff"+head.join(";")+"\n"+rows.map(r=>r.map(c).join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;a.click()}
+async function cViews(){const {data}=await sb.from("saved_views").select("*").order("created_at",{ascending:false});
+ $("#cviews").innerHTML=(data||[]).map(v=>'<div style="display:flex;gap:4px;margin:3px 0"><button class="tb" style="flex:1;text-align:left" data-v="'+v.id+'">'+(v.shared?"👥 ":"")+esc(v.name)+'</button><button class="tb" data-vx="'+v.id+'" title="Borrar">✕</button></div>').join("")||'<div class="mut" style="font-size:12px">Aún no hay vistas.</div>';
+ $("#cviews").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=data.find(x=>x.id==b.dataset.v);cApply(v.filters)});
+ $("#cviews").querySelectorAll("[data-vx]").forEach(b=>b.onclick=async()=>{if(confirm("¿Borrar la vista?")){await sb.from("saved_views").delete().eq("id",b.dataset.vx);cViews()}})}
+function cSaveView(){modal('<h3>Guardar vista</h3><label>Nombre</label><input id="sv-n"><label class="chip" style="margin-top:8px"><input type="checkbox" id="sv-s"><span>Compartir con el equipo</span></label><div class="row" style="margin-top:12px"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" id="sv-ok">Guardar</button></div>');
+ $("#sv-ok").onclick=async()=>{const n=$("#sv-n").value.trim();if(!n)return;const f={q:CF.q,cats:[...CF.cats],sts:[...CF.sts],web:CF.web,tel:CF.tel,mail:CF.mail,mu:CF.mu,ven:CF.ven,asg:CF.asg,from:CF.from,to:CF.to};
+  const {error}=await sb.from("saved_views").insert({name:n,filters:f,shared:$("#sv-s").checked});if(error){alert(error.message);return}closeModal();cViews()}}
+/* usuarios */
+async function cUsers(){
+ const {data:ps}=await sb.from("profiles").select("*").order("full_name");(ps||[]).forEach(p=>profiles[p.id]=p);
+ const {data:vs}=await sb.from("visits").select("user_id");const vc={};(vs||[]).forEach(v=>vc[v.user_id]=(vc[v.user_id]||0)+1);
+ const ac={};await Promise.all((ps||[]).map(async p=>{const r=await sb.from("businesses").select("id",{count:"exact",head:true}).eq("assigned_to",p.id);ac[p.id]=r.count||0}));
+ $("#cusr").innerHTML='<h3>Usuarios</h3><div class="card" style="max-width:none"><table><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Visitas</th><th>Asignados</th><th>Contraseña</th><th></th></tr></thead><tbody>'+(ps||[]).map(p=>'<tr><td><input data-n="'+p.id+'" value="'+esc(p.full_name||"")+'" style="width:150px"></td><td>'+esc(p.handle||"")+'</td><td><select data-r="'+p.id+'"'+(p.id===me.id?" disabled":"")+'><option'+(p.role==="seller"?" selected":"")+' value="seller">Vendedor</option><option'+(p.role==="admin"?" selected":"")+' value="admin">Admin</option></select></td><td>'+(p.active===false?'<span class="pill s-descartado">Inactivo</span>':'<span class="pill s-cliente">Activo</span>')+'</td><td>'+(vc[p.id]||0)+'</td><td>'+ac[p.id]+'</td><td>'+(p.must_change_password?'<span class="mut">temporal (1234) pendiente</span>':'<span class="mut">propia</span>')+'</td><td style="white-space:nowrap">'+(p.role==="admin"?'':'<button class="tb" data-rs="'+p.id+'">Restablecer a 1234</button> ')+(p.id===me.id?'':'<button class="tb" data-ac="'+p.id+'">'+(p.active===false?"Activar":"Desactivar")+'</button> <button class="tb" data-dl="'+p.id+'" style="color:#ffb4ac">Borrar</button>')+'</td></tr>').join("")+'</tbody></table></div>'
+ +'<div class="card" style="margin-top:14px"><b>Nuevo usuario</b><div class="mut" style="margin:4px 0 8px">Se crea con la contraseña temporal 1234 y cambio obligatorio en el primer acceso. Aparece en el selector de perfiles.</div><input id="nu-n" placeholder="Nombre (p. ej. Marta)"> <input id="nu-h" placeholder="usuario (sin espacios)"> <select id="nu-r"><option value="seller">Vendedor</option><option value="admin">Admin</option></select> <button class="btn sm" id="nu-ok">Crear usuario</button><div id="nu-e" class="mut" style="margin-top:6px"></div></div>';
+ const rpc=async(fn,a,ok)=>{const {error}=await sb.rpc(fn,a);if(error)alert(error.message);else{if(ok)alert(ok);cUsers()}};
+ $("#cusr").querySelectorAll("[data-n]").forEach(i=>i.onchange=async()=>{const {error}=await sb.from("profiles").update({full_name:i.value.trim()}).eq("id",i.dataset.n);if(error)alert(error.message);else profiles[i.dataset.n].full_name=i.value.trim()});
+ $("#cusr").querySelectorAll("[data-r]").forEach(i=>i.onchange=async()=>{if(!confirm("¿Cambiar el rol?")){cUsers();return}const {error}=await sb.from("profiles").update({role:i.value}).eq("id",i.dataset.r);if(error)alert(error.message);cUsers()});
+ $("#cusr").querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>confirm("¿Restablecer a la contraseña temporal 1234 y forzar el cambio?")&&rpc("admin_reset_password",{uid:b.dataset.rs},"Hecho. Temporal: 1234"));
+ $("#cusr").querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>rpc("admin_set_active",{uid:b.dataset.ac,a:profiles[b.dataset.ac].active===false}));
+ $("#cusr").querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>confirm("¿Borrar a este usuario para siempre? (solo si no tiene visitas)")&&rpc("admin_delete_user",{uid:b.dataset.dl}));
+ $("#nu-ok").onclick=async()=>{const {error}=await sb.rpc("admin_create_user",{h:$("#nu-h").value,n:$("#nu-n").value,r:$("#nu-r").value});if(error)$("#nu-e").textContent=error.message;else{cFillUsers();cUsers()}}}
+/* actividad */
+let cActMode="visitas";
+async function cActivity(){
+ const since=new Date(Date.now()-30*864e5).toISOString();
+ const {data:ps}=await sb.from("profiles").select("*");(ps||[]).forEach(p=>profiles[p.id]=p);
+ const {data:vs}=await sb.from("visits").select("*,businesses(name,municipality)").gte("visited_at",since).order("visited_at",{ascending:false}).limit(500);
+ const k={};(ps||[]).forEach(p=>k[p.id]={n:p.full_name,v:0,i:0,s:0,r:0});(vs||[]).forEach(v=>{const x=k[v.user_id];if(!x)return;x.v++;if(v.outcome==="interesado")x.i++;if(v.outcome==="vendido")x.s++;if(v.outcome==="rechaza")x.r++});
+ let feed="";
+ if(cActMode==="visitas")feed=(vs||[]).slice(0,150).map(v=>'<tr><td>'+fmt(v.visited_at)+'</td><td>'+esc(cname(v.user_id))+'</td><td>'+esc(v.businesses?.name||"")+'</td><td><span class="pill s-'+stOf(v.outcome)+'">'+esc(OUT[v.outcome]||v.outcome)+'</span></td><td>'+esc(v.feedback||"")+'</td></tr>').join("");
+ else{const {data:al}=await sb.from("audit_log").select("*").order("at",{ascending:false}).limit(150);feed=(al||[]).map(a=>'<tr><td>'+fmt(a.at)+'</td><td>'+esc(cname(a.user_id))+'</td><td>'+esc(a.label||"")+'</td><td>'+esc(a.action)+'</td><td class="mut">'+esc(a.action==="editar"?Object.keys(a.new||{}).filter(x=>JSON.stringify(a.new[x])!==JSON.stringify((a.old||{})[x])).join(", "):"")+'</td></tr>').join("")||'<tr><td colspan="5" class="mut">Sin cambios registrados todavía.</td></tr>'}
+ $("#cact").innerHTML='<h3>Actividad por vendedor (últimos 30 días)</h3><div class="card" style="max-width:none"><table><thead><tr><th>Vendedor</th><th>Visitas</th><th>Interesados</th><th>Ventas</th><th>Rechazos</th><th>Conversión</th></tr></thead><tbody>'+Object.values(k).map(x=>'<tr><td>'+esc(x.n||"")+'</td><td>'+x.v+'</td><td>'+x.i+'</td><td>'+x.s+'</td><td>'+x.r+'</td><td>'+(x.v?Math.round(x.s/x.v*100)+"%":"-")+'</td></tr>').join("")+'</tbody></table></div>'
+ +'<div class="seg" style="max-width:340px;margin-top:16px"><button data-m="visitas" class="'+(cActMode==="visitas"?"on":"")+'">Visitas</button><button data-m="cambios" class="'+(cActMode==="cambios"?"on":"")+'">Cambios de datos</button></div><div class="card" style="max-width:none"><table><thead><tr><th>Cuándo</th><th>Quién</th><th>Negocio</th><th>'+(cActMode==="visitas"?"Resultado":"Acción")+'</th><th>'+(cActMode==="visitas"?"Comentario":"Campos")+'</th></tr></thead><tbody>'+(feed||'<tr><td colspan="5" class="mut">Nada todavía.</td></tr>')+'</tbody></table></div>';
+ $("#cact").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cActMode=b.dataset.m;cActivity()})}
+/* importar / exportar */
+function cIO(){$("#cio").innerHTML='<h3>Exportar</h3><div class="card"><div class="mut" style="margin-bottom:8px">Negocios con los filtros actuales de la pestaña Negocios (hasta 5.000) o todas las visitas.</div><button class="btn sm" id="io-b">Exportar negocios filtrados</button> <button class="btn sec sm" id="io-v">Exportar todas las visitas</button></div>'
+ +'<h3 style="margin-top:18px">Importar negocios (CSV)</h3><div class="card"><div class="mut" style="margin-bottom:8px">Cabeceras reconocidas: nombre, categoria, municipio, calle, numero, cp, telefono, web, email, lat, lon. Obligatorios: nombre, lat y lon. Separador ; o ,</div><input type="file" id="io-f" accept=".csv,text/csv"><div id="io-p" class="mut" style="margin-top:8px"></div><button class="btn sm" id="io-go" style="display:none;margin-top:8px">Importar</button></div>';
+ $("#io-b").onclick=cExport;
+ $("#io-v").onclick=async()=>{const {data,error}=await sb.from("visits").select("*,businesses(name,municipality)").order("visited_at",{ascending:false}).limit(10000);if(error){alert(error.message);return}cDownload("visitas.csv",["fecha","vendedor","negocio","municipio","resultado","comentario","objecion","precio","proximo_paso"],(data||[]).map(v=>[v.visited_at,cname(v.user_id),v.businesses?.name,v.businesses?.municipality,OUT[v.outcome]||v.outcome,v.feedback,v.objection,v.price_discussed,v.next_step_date]))};
+ let rows=[];
+ $("#io-f").onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=(await f.text()).replace(/^\ufeff/,"");rows=cParse(t);
+  const ok=rows.filter(r=>r.name&&isFinite(r.lat)&&isFinite(r.lon));$("#io-p").textContent=rows.length+" filas leídas · "+ok.length+" válidas · "+(rows.length-ok.length)+" sin nombre o coordenadas (se omiten)";rows=ok;$("#io-go").style.display=ok.length?"":"none"};
+ $("#io-go").onclick=async()=>{if(!confirm("Importar "+rows.length+" negocios?"))return;let n=0;for(let i=0;i<rows.length;i+=200){const {error}=await sb.from("businesses").insert(rows.slice(i,i+200));if(error){alert("Error tras "+n+": "+error.message);break}n+=Math.min(200,rows.length-i);$("#io-p").textContent="Importados "+n+" de "+rows.length}
+  $("#io-p").textContent="Listo: "+n+" negocios importados.";$("#io-go").style.display="none"}}
+function cParse(t){const first=t.split(/\r?\n/)[0]||"";const sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?";":",";
+ const recs=[];let cur=[],f="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===sep){cur.push(f);f=""}else if(ch==="\n"){cur.push(f.replace(/\r$/,""));recs.push(cur);cur=[];f=""}else f+=ch}
+ if(f!==""||cur.length){cur.push(f.replace(/\r$/,""));recs.push(cur)}
+ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();const H=(recs.shift()||[]).map(norm);
+ const idx=(...n)=>H.findIndex(h=>n.includes(h));const m={name:idx("nombre","name"),category:idx("categoria","category"),municipality:idx("municipio","municipality"),street:idx("calle","street"),housenumber:idx("numero","housenumber","n"),postcode:idx("cp","codigo postal","postcode"),phone:idx("telefono","phone"),website:idx("web","website"),email:idx("email","correo"),lat:idx("lat","latitud"),lon:idx("lon","lng","longitud")};
+ return recs.filter(r=>r.some(x=>x&&x.trim())).map(r=>{const g=k=>m[k]>=0?(r[m[k]]||"").trim()||null:null;return{name:g("name"),category:g("category"),municipality:g("municipality"),street:g("street"),housenumber:g("housenumber"),postcode:g("postcode"),phone:g("phone"),website:g("website"),email:g("email"),lat:parseFloat((g("lat")||"").replace(",",".")),lon:parseFloat((g("lon")||"").replace(",",".")),source:"manual"}})}
+/* ajustes */
+async function cSettings(){const {data:st}=await sb.rpc("my_status");
+ $("#cset").innerHTML='<h3>Ajustes</h3><div class="card"><b>Código de equipo</b><div class="mut" style="margin:4px 0 8px">Se pide antes del selector de perfiles y se comprueba en el servidor. Estado: <b>'+(st&&st.code_required?"activo":"desactivado")+'</b>. Al cambiarlo, el resto del equipo tendrá que volver a introducirlo.</div><input id="cs-c" type="password" placeholder="Nuevo código (mín. 6)" autocomplete="off"> <button class="btn sm" id="cs-s">Guardar código</button> <button class="btn sec sm" id="cs-o">Quitar código</button><div id="cs-m" class="mut" style="margin-top:6px"></div></div>'
+ +'<div class="card"><b>Contraseña temporal</b><div class="mut">Los usuarios nuevos y los restablecimientos usan 1234 y obligan a cambiarla en el primer acceso.</div></div>'
+ +'<div class="card"><b>Estados y categorías personalizables</b><div class="mut">Próxima fase: de momento los estados son pendiente, visitado, seguimiento, cliente y descartado, y las categorías son editables por negocio (texto libre) y en bloque.</div></div>';
+ $("#cs-s").onclick=async()=>{const {error}=await sb.rpc("set_team_code",{c:$("#cs-c").value});$("#cs-m").textContent=error?error.message:"Código guardado.";if(!error){sessionStorage.setItem("tc",$("#cs-c").value);$("#cs-c").value="";cSettings()}};
+ $("#cs-o").onclick=async()=>{if(!confirm("¿Quitar el código de equipo?"))return;const {error}=await sb.rpc("clear_team_code");$("#cs-m").textContent=error?error.message:"Código quitado.";if(!error)cSettings()}}
+function cHelp(){modal('<h3>Atajos de teclado</h3><table style="width:100%;font-size:14px"><tr><td><span class="kb">G</span> <span class="kb">C</span></td><td>Abrir la consola</td></tr><tr><td><span class="kb">/</span></td><td>Buscar</td></tr><tr><td><span class="kb">J</span> / <span class="kb">K</span> o <span class="kb">↓</span> <span class="kb">↑</span></td><td>Siguiente / anterior negocio</td></tr><tr><td><span class="kb">X</span></td><td>Marcar / desmarcar</td></tr><tr><td><span class="kb">E</span></td><td>Editar la ficha</td></tr><tr><td><span class="kb">N</span></td><td>Nuevo negocio</td></tr><tr><td><span class="kb">Supr</span></td><td>Borrar marcados</td></tr><tr><td><span class="kb">1</span>–<span class="kb">5</span></td><td>Pestañas</td></tr><tr><td>Doble clic</td><td>Editar una celda (Intro guarda, Esc cancela)</td></tr><tr><td><span class="kb">Esc</span></td><td>Cerrar</td></tr></table><div class="row" style="margin-top:12px"><button class="btn" onclick="closeModal()">Cerrar</button></div>')}
+document.addEventListener("keydown",e=>{
+ const tag=(e.target.tagName||"").toLowerCase(),typing=tag==="input"||tag==="textarea"||tag==="select";
+ const open=$("#con").classList.contains("open");
+ if(e.key==="Escape"){if($("#modal").classList.contains("open")){closeModal();return}if(open&&!typing)cClose();return}
+ if(typing)return;
+ if(!open){if(me&&me.role==="admin"&&isDesk()){if(e.key==="g"){window._g=Date.now();return}if(e.key==="c"&&Date.now()-(window._g||0)<900){cOpen("neg")}}return}
+ if($("#modal").classList.contains("open"))return;
+ const k=e.key;
+ if(k==="?"){cHelp();return}
+ if("12345".includes(k)&&k.length===1){cTabGo(["neg","usr","act","io","set"][+k-1]);return}
+ if(cTab!=="neg")return;
+ if(k==="/"){e.preventDefault();$("#cq").focus();return}
+ if(k==="n"){cNew();return}
+ const i=CF.rows.findIndex(r=>r.id===CF.focus);
+ if(k==="j"||k==="ArrowDown"){e.preventDefault();const r=CF.rows[Math.min(CF.rows.length-1,i+1)];if(r)cFocus(r.id,true)}
+ else if(k==="k"||k==="ArrowUp"){e.preventDefault();const r=CF.rows[Math.max(0,i-1)];if(r)cFocus(r.id,true)}
+ else if(k==="x"&&CF.focus){CF.sel.has(CF.focus)?CF.sel.delete(CF.focus):CF.sel.add(CF.focus);cRender()}
+ else if(k==="e"){const f=$("#cfi [data-f=name]");if(f){e.preventDefault();f.focus();f.select()}}
+ else if(k==="Delete"&&CF.sel.size)cDelete([...CF.sel]);
+});
+$("#bcon").onclick=()=>cOpen("neg");
+window.addEventListener("resize",()=>{if(!isDesk())$("#con").classList.remove("open")});
 function drawMarkers(data,z){layer.clearLayers();data.forEach(d=>{const m=L.circleMarker([d.lat,d.lon],{renderer:canvas,radius:z>=17?9:7,color:"#ffffff",weight:1.5,fillColor:COL[d.status]||"#888",fillOpacity:1});m.on("click",()=>openBiz(d.id));m.addTo(layer)})}
 async function load(){
  if(!map)return;const z=map.getZoom();const my=++reqId;
