@@ -38,9 +38,8 @@ main{flex:1;position:relative;overflow:hidden}
 .fab{position:absolute;z-index:450;right:10px;bottom:14px;display:flex;flex-direction:column;gap:8px}
 .fab button{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px;box-shadow:0 1px 6px rgba(20,30,50,.15)}
 #info{position:absolute;z-index:450;left:10px;bottom:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;color:var(--mut)}
-#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;max-height:82%;overflow:auto;background:#fff;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px;display:none;box-shadow:0 -4px 20px rgba(20,30,50,.15)}
-#sheet.open{display:block}#sheet>div,#sheet>p,#sheet>h3{max-width:640px;margin-left:auto;margin-right:auto}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+#sheet{position:fixed;z-index:1200;left:0;right:0;bottom:0;max-height:82%;overflow:auto;background:#fff;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px max(16px,calc((100% - 640px)/2));display:none;box-shadow:0 -4px 20px rgba(20,30,50,.15)}
+#sheet.open{display:block}.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
 .s-pendiente{background:#eceff4;color:#475066}.s-visitado{background:#fdf0cf;color:#7a5600}.s-seguimiento{background:#dfe9ff;color:#1c43a8}.s-cliente{background:#d8f3e2;color:#14663a}.s-descartado{background:#fde1df;color:#9a2a22}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .card.tap{cursor:pointer}
