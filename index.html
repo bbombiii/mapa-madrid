@@ -374,7 +374,6 @@ function tInit(){
  $("#tclose").onclick=()=>tOpen(false);
  $("#tfull").onclick=()=>{$("#tbl").classList.remove("peek");$("#tbl").classList.toggle("full")};
  $("#tgrip").onclick=()=>{const t=$("#tbl");t.classList.remove("peek");t.classList.toggle("full")};
- $("#btab").onclick=()=>{const t=$("#tbl");if(t.classList.contains("open")&&!t.classList.contains("peek"))tOpen(false);else tOpen(true)};
  $("#texp").onclick=tExport;
  $("#tbx").onclick=()=>{T.sel.clear();tRender()};
  $("#tbm").onclick=tShowSel;
@@ -385,6 +384,7 @@ function tInit(){
 function tColsUI(){$("#tcp").innerHTML='<div class="mut" style="margin:6px 0">Columnas visibles</div><div class="g" style="display:flex;flex-wrap:wrap;gap:6px">'+COLS.map(([k,l])=>'<label class="chip"><input type="checkbox" data-k="'+k+'"'+(tcols.includes(k)?" checked":"")+(k==="name"?" disabled":"")+'><span>'+l+'</span></label>').join("")+'</div>';
  $("#tcp").querySelectorAll("input").forEach(i=>i.onchange=()=>{tcols=COLS.map(c=>c[0]).filter(k=>k==="name"||$("#tcp input[data-k="+k+"]").checked);localStorage.setItem("mapa_cols",JSON.stringify(tcols));tRender()})}
 let tInited=false;
+$("#btab").onclick=()=>{const t=$("#tbl");if(t.classList.contains("open")&&!t.classList.contains("peek"))tOpen(false);else tOpen(true)};
 function tOpen(o){const t=$("#tbl");if(!o){t.classList.remove("open","peek","full");return}if(!tInited){tInit();tInited=true}t.classList.add("open");t.classList.remove("peek");tLoad(true)}
 function tQuery(sel,count){
  let q=sb.from("businesses").select(sel+(T.ven?",visits!inner(user_id)":""),count?{count:"exact"}:undefined);
@@ -402,7 +402,7 @@ function tQuery(sel,count){
  return q;
 }
 function tOrder(q){const asc=T.dir==="asc";
- if(T.sort==="score"){q=q.order("website",{ascending:asc,nullsFirst:!asc?false:true}).order("phone",{ascending:!asc,nullsFirst:asc})}
+ if(T.sort==="score"){q=asc?q.order("website",{ascending:false,nullsFirst:false}).order("phone",{ascending:true,nullsFirst:true}):q.order("website",{ascending:true,nullsFirst:true}).order("phone",{ascending:false,nullsFirst:false})}
  else q=q.order(T.sort,{ascending:asc,nullsFirst:false});
  return q.order("id")}
 async function tLoad(reset){
@@ -418,7 +418,7 @@ async function tLoad(reset){
 function tCell(k,b){
  switch(k){
   case "name":return '<td class="nm">'+esc(b.name)+'</td>';
-  case "category":return '<td>'+esc(catName(b.category))+'</td>';
+  case "category":return '<td>'+esc((v=>v.charAt(0).toUpperCase()+v.slice(1))(catName(b.category)))+'</td>';
   case "municipality":return '<td>'+esc(b.municipality||"")+'</td>';
   case "address":return '<td>'+esc([b.street,b.housenumber].filter(Boolean).join(" "))+'</td>';
   case "status":return '<td><span class="pill s-'+b.status+'">'+b.status+'</span></td>';
