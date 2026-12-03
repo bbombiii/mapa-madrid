@@ -43,7 +43,7 @@ main{flex:1;position:relative;overflow:hidden;min-height:0}
 .view.on{display:block}#v-map{padding:0}
 .wrap{max-width:760px;margin:0 auto}
 @media(min-width:960px){
- #app{display:grid!important;grid-template-columns:104px 1fr;grid-template-rows:auto 1fr}
+ #app[style*="flex"]{display:grid!important;grid-template-columns:104px 1fr;grid-template-rows:auto 1fr}
  nav{grid-row:1/3;grid-column:1;flex-direction:column;justify-content:flex-start;gap:6px;padding:18px 10px;border-top:0;border-right:1px solid var(--line)}
  nav::before{content:'Mapa';display:block;text-align:center;font-weight:800;font-size:15px;letter-spacing:.04em;margin-bottom:14px;color:var(--tx)}
  nav button{flex:none;padding:11px 4px;font-size:11.5px}
