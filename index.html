@@ -398,7 +398,7 @@ async function loadBiz(reset){
  const {data,count,error}=await q;if(my!==reqId&&false)return;
  if(error){$("#n-count").textContent="Error: "+error.message;return}
  $("#n-count").textContent=count.toLocaleString("es-ES")+" negocios";
- $("#n-list").insertAdjacentHTML("beforeend",data.map(b=>`<div class="card tap" onclick="gotoBiz(${b.id},true)"><div class="row" style="align-items:flex-start"><div style="flex:4"><b>${esc(b.name)}</b><div class="mut">${esc(catName(b.category))} · ${esc(b.municipality||"")}${b.street?" · "+esc(b.street):""}</div><div class="mut">${b.phone?"📞 "+esc(b.phone):"sin teléfono"} · ${b.website?"con web":"sin web"}</div></div><div style="flex:0 0 auto;text-align:right"><span class="pill s-${b.status}">${b.status}</span><br><span class="score" title="Oportunidad (sin web, teléfono, dirección)">${score(b)}</span></div></div></div>`).join(""));
+ $("#n-list").insertAdjacentHTML("beforeend",data.map(b=>`<div class="card tap" onclick="gotoBiz(${b.id},true)"><div class="row" style="align-items:flex-start"><div style="flex:4"><b>${esc(b.name)}</b><div class="mut">${esc(catName(b.category))} · ${esc(b.municipality||"")}${b.street?" · "+esc(b.street):""}</div><div class="mut">${b.phone?"📞 "+esc(b.phone):"sin teléfono"} · ${b.website?`<a href="${esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🌐 web</a>`:"sin web"}</div></div><div style="flex:0 0 auto;text-align:right"><span class="pill s-${b.status}">${b.status}</span><br><span class="score" title="Oportunidad (sin web, teléfono, dirección)">${score(b)}</span></div></div></div>`).join(""));
  nPage++;$("#n-more").style.display=(nPage*40<count)?"":"none";
 }
 $("#n-more").onclick=()=>loadBiz(false);
