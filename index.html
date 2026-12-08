@@ -393,12 +393,12 @@ let nPage=0;
 async function loadBiz(reset){
  if(reset){nPage=0;$("#n-list").innerHTML=""}
  const my=++reqId;
- let q=sb.from("businesses").select("id,name,category,municipality,street,housenumber,status,phone,website,email",{count:"exact"});
+ let q=sb.from("businesses").select("id,name,category,municipality,street,housenumber,status,phone,website,email,web_verificada",{count:"exact"});
  q=applyFilters(q,"n").order("website",{nullsFirst:true}).order("phone",{nullsFirst:false}).order("id").range(nPage*40,nPage*40+39);
  const {data,count,error}=await q;if(my!==reqId&&false)return;
  if(error){$("#n-count").textContent="Error: "+error.message;return}
  $("#n-count").textContent=count.toLocaleString("es-ES")+" negocios";
- $("#n-list").insertAdjacentHTML("beforeend",data.map(b=>`<div class="card tap" onclick="gotoBiz(${b.id},true)"><div class="row" style="align-items:flex-start"><div style="flex:4"><b>${esc(b.name)}</b><div class="mut">${esc(catName(b.category))} · ${esc(b.municipality||"")}${b.street?" · "+esc(b.street):""}</div><div class="mut">${b.phone?"📞 "+esc(b.phone):"sin teléfono"} · ${b.website?`<a href="${esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🌐 web</a>`:"sin web"}</div></div><div style="flex:0 0 auto;text-align:right"><span class="pill s-${b.status}">${b.status}</span><br><span class="score" title="Oportunidad (sin web, teléfono, dirección)">${score(b)}</span></div></div></div>`).join(""));
+ $("#n-list").insertAdjacentHTML("beforeend",data.map(b=>`<div class="card tap" onclick="gotoBiz(${b.id},true)"><div class="row" style="align-items:flex-start"><div style="flex:4"><b>${esc(b.name)}</b><div class="mut">${esc(catName(b.category))} · ${esc(b.municipality||"")}${b.street?" · "+esc(b.street):""}</div><div class="mut">${b.phone?"📞 "+esc(b.phone):"sin teléfono"} · ${b.website?`<a href="${esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🌐 web</a>${b.web_verificada==="caida"?` <span class="pill" style="background:#fee2e2;color:#b91c1c">web caída, objetivo de venta</span>`:b.web_verificada==="redirige"?` <span class="pill" style="background:#fef3c7;color:#92400e">web redirige</span>`:""}`:"sin web"}</div></div><div style="flex:0 0 auto;text-align:right"><span class="pill s-${b.status}">${b.status}</span><br><span class="score" title="Oportunidad (sin web, teléfono, dirección)">${score(b)}</span></div></div></div>`).join(""));
  nPage++;$("#n-more").style.display=(nPage*40<count)?"":"none";
 }
 $("#n-more").onclick=()=>loadBiz(false);
@@ -469,7 +469,7 @@ async function tLoad(reset){
  if(reset)T.page=0;
  if(!online()){$("#tcnt").textContent="Sin conexión";$("#twrap").querySelector("tbody").innerHTML='<tr><td colspan="9"><div class="tempty">La tabla necesita conexión. El mapa y tus fichas guardadas funcionan sin red.</div></td></tr>';return}
  const my=++reqId;$("#tcnt").textContent="Cargando…";
- let q=tQuery("id,name,category,municipality,street,housenumber,status,phone,website,email,last_visit_at,lat,lon",true);
+ let q=tQuery("id,name,category,municipality,street,housenumber,status,phone,website,email,last_visit_at,lat,lon,web_verificada",true);
  q=tOrder(q).range(T.page*T.ps,T.page*T.ps+T.ps-1);
  const {data,count,error}=await q;
  if(error){$("#tcnt").textContent="Error: "+error.message;return}
@@ -483,7 +483,7 @@ function tCell(k,b){
   case "address":return '<td>'+esc([b.street,b.housenumber].filter(Boolean).join(" "))+'</td>';
   case "status":return '<td><span class="pill s-'+b.status+'">'+b.status+'</span></td>';
   case "phone":return '<td>'+(b.phone?'<a href="tel:'+esc(String(b.phone).replace(/[^0-9+]/g,""))+'">'+esc(b.phone)+'</a>':'<span class="mut">—</span>')+'</td>';
-  case "website":return '<td>'+(b.website?'<a href="'+esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)+'" target="_blank" rel="noopener">Sí</a>':'<span class="mut">No</span>')+'</td>';
+  case "website":return '<td>'+(b.website?'<a href="'+esc(/^https?:/.test(b.website)?b.website:"http://"+b.website)+'" target="_blank" rel="noopener">'+(b.web_verificada==="caida"?'Caída (objetivo de venta)':'Sí')+'</a>':'<span class="mut">No</span>')+'</td>';
   case "email":return '<td>'+(b.email?esc(b.email):'<span class="mut">—</span>')+'</td>';
   case "last_visit_at":return '<td>'+(b.last_visit_at?new Date(b.last_visit_at).toLocaleDateString("es-ES"):'<span class="mut">—</span>')+'</td>';
   case "score":return '<td><span class="score">'+score(b)+'</span></td>';
